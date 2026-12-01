@@ -677,6 +677,7 @@ html[data-page="home"] #root { overflow:hidden; }
 .portfolio:not(.is-reading) .project-tile:focus-visible .project-badges { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
     .portfolio:not(.is-reading) .project-tile:hover .project-badges { opacity: 1; }
+    .portfolio:not(.is-reading) .project-badges[data-placement="top"] { top:var(--badge-visible-top,16px); bottom:auto; }
     .portfolio:not(.is-reading) .project-tile:is(:hover,:focus-visible) { scale: .985; }
 }
 @media (hover: none), (pointer: coarse), (max-width: 720px) {

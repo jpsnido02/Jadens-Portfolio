@@ -9,6 +9,7 @@ import ProjectRailMark, { railProjectTitle } from "./ProjectRailMark"
 import ClickWord from "./ClickWord"
 import { IntroIcon, SiteIcon, resolveIntroIcon } from "./icons"
 import { useTheme } from "./useTheme"
+import { useVisibleProjectBadges } from "./useVisibleProjectBadges"
 import "./gallery.css"
 
 const projects = visibleProjects
@@ -38,6 +39,7 @@ export default function App() {
     const [about, setAbout] = useState(false)
     const [macysReplay, setMacysReplay] = useState(0)
     const gallery = useRef<HTMLDivElement>(null)
+    useVisibleProjectBadges(gallery, Boolean(selected))
     const reader = useRef<HTMLDivElement>(null)
     const casePanel = useRef<HTMLElement>(null)
     const closeButton = useRef<HTMLButtonElement>(null)
