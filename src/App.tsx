@@ -45,7 +45,6 @@ export default function App() {
     const galleryPosition = useRef(0)
     const previousSelected = useRef<string | null>(selected)
     const projectTiles = useRef(new Map<string, HTMLElement>())
-    const selectedIndex = selected ? slugs.indexOf(selected) : -1
     const select = (slug: string | null, push = true) => {
         if (slug === selectedRef.current) return
         if (!selectedRef.current) galleryPosition.current = gallery.current?.scrollTop ?? 0
@@ -159,7 +158,7 @@ export default function App() {
         opener.current = event.currentTarget
         select(slug)
     }
-    const style = { "--gallery-bg": theme === "dark" ? "#111111" : "#ffffff", "--gallery-ink": theme === "dark" ? "#ffffff" : "#171717", "--gallery-muted": theme === "dark" ? "#b5b5b5" : "#707070", "--gallery-line": theme === "dark" ? "#353535" : "#e5e5e5", "--gallery-surface": theme === "dark" ? "#1a1a1a" : "#ffffff" } as CSSProperties
+    const style = { "--reader-rail": theme === "dark" ? "#202020" : "#f2f2f2", "--gallery-bg": theme === "dark" ? "#111111" : "#ffffff", "--gallery-ink": theme === "dark" ? "#ffffff" : "#171717", "--gallery-muted": theme === "dark" ? "#b5b5b5" : "#707070", "--gallery-line": theme === "dark" ? "#353535" : "#e5e5e5", "--gallery-surface": theme === "dark" ? "#1a1a1a" : "#ffffff" } as CSSProperties
     return <div className={`portfolio ${selected ? "is-reading" : ""} ${hasOpenedProject.current ? "has-opened-project" : ""} ${!motion ? "motion-paused" : ""}`} style={style} data-theme={theme}>
         <div ref={gallery} className="gallery-scroll" inert={about} aria-label={selected ? "Choose another project" : "Portfolio"}>
             <header className="gallery-header">
@@ -189,8 +188,8 @@ export default function App() {
             <footer className="gallery-footer"><div className="footer-links">{intro.links.map(link => <a key={link.label} href={link.url} target={link.url.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer">{link.label}</a>)}<button onClick={toggle}>{theme === "dark" ? "Light" : "Dark"} mode <SiteIcon name={theme === "dark" ? "sun" : "moon"} size={13} /></button></div><p>© Jaden Snyder 2026</p></footer>
         </div>
         {selected && <button ref={closeButton} className="project-close" onClick={() => select(null)} aria-label="Close project and return to all work" inert={about}><SiteIcon name="close" size={21} /></button>}
+        {selected && <div className="reader-controls" inert={about} aria-label="Preview controls"><button onClick={() => setMotion(!motion)} aria-label={motion ? "Pause animations" : "Play animations"} aria-pressed={!motion}><SiteIcon name={motion ? "pause" : "play"} size={14}/></button><button onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}><SiteIcon name={theme === "dark" ? "sun" : "moon"} size={16}/></button></div>}
         {selected && <section ref={casePanel} className="case-reader" style={{animation:"none",transformOrigin:"center center"}} inert={about} aria-label="Case study">
-            <div className="reader-toolbar"><button onClick={() => select(null)} aria-label="Back to all work"><SiteIcon name="back" size={12} /> <span>All work</span></button><span>{selectedIndex >= 0 ? projects[selectedIndex].title : bySlug(selected)?.title}</span><button onClick={() => setMotion(!motion)} aria-label={motion ? "Pause animations" : "Play animations"} aria-pressed={!motion}><SiteIcon name={motion ? "pause" : "play"} size={12} /></button><button onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}><SiteIcon name={theme === "dark" ? "sun" : "moon"} /></button></div>
             <div className="reader-scroll" ref={reader} onClick={event => {
                 const link = (event.target as HTMLElement).closest("a")
                 const match = link?.getAttribute("href")?.match(/^\.\.\/([^/]+)\/$/)

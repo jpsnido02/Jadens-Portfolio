@@ -38,16 +38,16 @@ export default function CaseStudyPage({ slug, embedded = false, appearance, play
     const next = bySlug(nextSlug)
     const isPantry = slug === "pantry-notes"
     const preview = <figure id={`${slug}-${isPantry ? "demo" : "opening"}`} className="study-opening" aria-label={project.description}><div className="study-hero reader-hero"><ProjectCover project={project} index={visibleProjects.indexOf(project)} live={active} interactive={slug === "kalshi-dynamic-ads"}/><button type="button" className="study-expand" aria-label="Expand preview" aria-haspopup="dialog" onClick={() => setExpanded("project")}><SiteIcon name="expand" size={18}/></button></div></figure>
-    return <main className={`study-page study-page--${type}${isPantry ? " study-page--pantry" : ""}`} data-appearance={theme} style={style}>
+    return <main className={`study-page study-page--${type}${!embedded ? " study-page--standalone" : ""}${isPantry ? " study-page--pantry" : ""}`} data-project={slug} data-appearance={theme} style={style}>
         <StudyNavigation chapters={chapters}/>
         <div className="study-column">
-            {!embedded && <div className="study-topbar"><a href="../../"><SiteIcon name="back" size={12}/> All work</a><div><button onClick={() => setMotion(value => !value)} aria-label={motion ? "Pause animations" : "Play animations"}><SiteIcon name={motion ? "pause" : "play"}/></button><button onClick={ownTheme.toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}><SiteIcon name={theme === "dark" ? "sun" : "moon"}/></button></div></div>}
+            {!embedded && <div className="study-controls"><a href="../../" aria-label="Back to all work"><SiteIcon name="close" size={20}/></a><div><button onClick={() => setMotion(value => !value)} aria-label={motion ? "Pause animations" : "Play animations"}><SiteIcon name={motion ? "pause" : "play"}/></button><button onClick={ownTheme.toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}><SiteIcon name={theme === "dark" ? "sun" : "moon"}/></button></div></div>}
             {isPantry ? <PantryEditorial playing={active}/> : preview}
-            <header id={`${slug}-overview`} className="study-masthead"><h1>{study.title}</h1><p className="study-summary">{study.result ?? study.preview}</p><StudyCredits study={study}/></header>
+            <header id={`${slug}-overview`} className="study-masthead"><h1>{study.title}</h1><StudyCredits study={study}/>{!["macys-bag-page", "uber-ads", "agent-design-operations"].includes(slug) && <p className="study-summary">{study.result ?? study.preview}</p>}</header>
             {abstract?.kind === "abstract" && <p className="study-abstract">{abstract.text}</p>}
             <div className="study-story">{study.blocks.map((block,index) => {
                 if (block.kind === "abstract") return null
-                if (block.kind === "section") return <div key={index}><section id={`${slug}-section-${index}`} className="study-section"><div className="study-section-heading"><h2>{block.thesis ?? block.label}</h2></div>{block.body && <p>{block.body}</p>}</section>{isPantry && index === 1 && preview}</div>
+                if (block.kind === "section") return <div key={index}><section id={`${slug}-section-${index}`} className={`study-section${block.visual ? " study-section--visual" : ""}`}><div className="study-section-heading"><h2>{block.thesis ?? block.label}</h2>{block.visual && block.body && <p>{block.body}</p>}</div>{block.visual ? <figure className="study-inline-evidence"><ProjectEvidence name={block.visual}/></figure> : block.body && <p>{block.body}</p>}</section>{isPantry && index === 1 && preview}</div>
                 if (block.kind === "evidence") return <figure className="study-evidence" key={index} aria-label={block.caption}><ProjectEvidence name={block.name} playing={active}/></figure>
                 if (block.kind === "takeaway") return null
                 if (block.kind === "confidential") return <p key={index} className="study-disclosure">{block.text}</p>

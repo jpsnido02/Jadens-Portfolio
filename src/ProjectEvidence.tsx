@@ -67,9 +67,60 @@ function MacysDecision() {
     return <div className="macys-evidence">{[false,true].map(unlocked => <div className="macys-proof" key={String(unlocked)}><span className="evidence-label">{unlocked ? "AFTER THE SECOND ADDITION" : "BEFORE THE SECOND ADDITION"}</span><div className="macys-proof-bag"><strong>Shopping bag</strong><span>{unlocked ? "2 items" : "1 item"}</span></div><div className="macys-proof-item"><img src="/projects/macys/shirt-blue.webp" alt="Tommy Hilfiger blue shirt"/><div><small>Your exclusive discount</small><strong>Tommy Hilfiger</strong><span><b>$39.99</b> <s>$79.99</s></span></div></div><div className={`macys-proof-action ${unlocked ? "is-unlocked" : ""}`}><SiteIcon name={unlocked ? "check" : "tasks"} size={12}/>{unlocked ? "Discount unlocked · Add to bag" : "Add a suggested item to unlock"}</div></div>)}</div>
 }
 
+/** Static demo snapshot: the added cufflinks unlock the offer below. */
+function MacysOffer() {
+    const suggestions = [
+        { image: "tie", name: "Silk Modern Tie", brand: "Perry Ellis", price: "$20.99" },
+        { image: "cufflinks", name: "Silver-tone cufflinks", brand: "Calvin Klein", price: "$14.99" },
+        { image: "socks", name: "Dress socks, 3-pack", brand: "Polo Ralph Lauren", price: "$12.99" },
+    ]
+    return <div className="macys-offer-pair" role="img" aria-label="Suggested products: a tie, cufflinks, and socks. The $14.99 cufflinks have been added. An elbow arrow connects them to the unlocked Tommy Hilfiger blue shirt, now $39.99 instead of $79.99.">
+        <div className="macys-offer-group">
+            <h3>Suggested for you</h3>
+            <p className="macys-offer-instruction">Add any of these items to <strong>unlock your exclusive discount</strong></p>
+            <div className="macys-offer-suggestions">
+                {suggestions.map(product => <div className="macys-offer-product" key={product.image}>
+                    <div className="macys-offer-image"><img src={`/projects/macys/${product.image}.webp`} alt="" width="240" height="300" loading="lazy"/></div>
+                    <div className="macys-offer-details">
+                        <strong>{product.name}</strong>
+                        <span className="macys-offer-brand">{product.brand}</span>
+                        <span className="macys-offer-price">{product.price}</span>
+                        <span className={`macys-offer-action${product.image === "cufflinks" ? " macys-offer-action--added" : ""}`}>
+                            {product.image === "cufflinks" && <SiteIcon name="check" size={14}/>}{product.image === "cufflinks" ? "Added" : "Add to bag"}
+                        </span>
+                    </div>
+                </div>)}
+            </div>
+        </div>
+        <div className="macys-offer-connector" aria-hidden="true">
+            <svg viewBox="0 0 1000 210" fill="none" focusable="false">
+                <path d="M530 0 V20 Q530 32 518 32 H-50 Q-62 32 -62 44 V179 Q-62 191 -50 191 H12 M3 182 L12 191 L3 200"/>
+            </svg>
+        </div>
+        <div className="macys-offer-group">
+            <h3>Your exclusive discount</h3>
+            <div className="macys-offer-product macys-offer-product--reward">
+                <div className="macys-offer-image">
+                    <img src="/projects/macys/shirt-blue.webp" alt="" width="240" height="300" loading="lazy"/>
+                    <span className="macys-offer-badge"><SiteIcon name="check" size={11}/>50% OFF</span>
+                </div>
+                <div className="macys-offer-details">
+                    <strong>Tommy Hilfiger</strong>
+                    <span>Men’s Regular Fit Wrinkle Resistant Stretch Dress Shirt</span>
+                    <span className="macys-offer-meta">Size: 15.5 34/35<br/>Color: Blue</span>
+                    <span className="macys-offer-price">$39.99 <small>(50% off)</small></span>
+                    <s className="macys-offer-original">$79.99</s>
+                </div>
+                <span className="macys-offer-action">Add to bag</span>
+            </div>
+        </div>
+    </div>
+}
+
 export default function ProjectEvidence({ name, playing = false }: { name: string; playing?: boolean }) {
     if (name === "agent-review") return <AgentReviewScene posterOnly />
     if (name === "branded-comparison") return <BrandedComparison />
+    if (name === "macys-offer") return <MacysOffer />
     if (name === "macys-decision") return <MacysDecision />
     if (name === "uber-formats") return <UberOfferGallery />
     if (name === "uber-context") return <UberOrderComparison />
