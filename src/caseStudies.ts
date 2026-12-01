@@ -225,7 +225,7 @@ export const caseStudies: CaseStudy[] = [
                 "body": "Autonomy makes the review boundary more important. The system should make the proposed output easy to inspect and leave the final approval unmistakably human."
             }
         ],
-        "team": "Product leadership as advisors",
+        "team": "Independently owned",
         "skills": "Claude Code, AI workflow design, 0–1 development"
     },
     {
