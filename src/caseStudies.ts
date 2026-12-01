@@ -14,7 +14,7 @@ export type Block =
     /** What is simplified, redacted or recreated, and why. */
     | { kind: "confidential"; text: string }
     /** Small label → optional one-line thesis → optional body. */
-    | { kind: "section"; label: string; thesis?: string; body?: string }
+    | { kind: "section"; label: string; thesis?: string; body?: string; visual?: "macys-offer" | "agent-review" }
     | {
           kind: "figure"
           width: FigureWidth
@@ -77,6 +77,8 @@ export interface CaseStudy {
     client: string
     year: string
     role: string
+    team?: string
+    skills?: string
     duration: string
     /** Named for your own reference; does not render. */
     shape: "Iteration" | "Gallery" | "System" | "Reframe"
@@ -106,7 +108,7 @@ export const caseStudies: CaseStudy[] = [
         "client": "Uber Eats",
         "year": "2026",
         "role": "Lead Product Designer",
-        "duration": "",
+        "duration": "5 months",
         "shape": "Gallery",
         "paletteIndex": 0,
         "numbered": false,
@@ -114,13 +116,16 @@ export const caseStudies: CaseStudy[] = [
         "preview": "Relevant offers during the wait between ordering and delivery.",
         "blocks": [
             {
-                "kind": "abstract",
-                "text": "The wait after an Uber Eats order is a distinct moment: the purchase is complete, but the customer is still in the app. I designed contextual offers around that moment rather than treating it as an interchangeable ad slot."
+                "kind": "section",
+                "label": "Goal",
+                "thesis": "Make the existing offer meaningfully relevant to the moment.",
+                "body": "After checkout, customers repeatedly check their phones to track their order’s arrival. Rokt’s existing offers had stalled, showing only marginal performance gains as advertiser eligibility expanded. Our task was to create an Uber Eats-specific advertisement that matched the customer’s purchase experience."
             },
             {
                 "kind": "section",
-                "label": "Context",
-                "thesis": "An offer that belongs to the wait."
+                "label": "Approach",
+                "thesis": "Connect the offer to the order.",
+                "body": "Use the vendor, order items, total, and time of day to shape the message. A breakfast order creates a natural moment for a New York Times offer to catch the morning news. A pizza dinner order surfaces a Disney+ trial to watch while you eat."
             },
             {
                 "kind": "evidence",
@@ -142,15 +147,19 @@ export const caseStudies: CaseStudy[] = [
                 "title": "Reflection",
                 "body": "The contextual message matters as much as the placement. Showing why an offer belongs in this moment makes the interaction easier to understand than adding more visual emphasis."
             }
-        ]
+        ],
+        "team": "Product designers, AI engineers, and a PM",
+        "skills": "Advertising strategy, interaction design, prototyping"
     },
     {
         "slug": "macys-bag-page",
-        "title": "Macy's Bag Page",
+        "title": "Macy’s Bag Page",
         "client": "Macy’s",
         "year": "2026",
-        "role": "Lead Product Designer",
-        "duration": "",
+        "role": "Product Designer",
+        "team": "Product designers, AI engineers, software engineers, and leadership",
+        "skills": "Figma, AI prototyping, strategy",
+        "duration": "8 months",
         "shape": "Iteration",
         "paletteIndex": 0,
         "numbered": false,
@@ -158,36 +167,23 @@ export const caseStudies: CaseStudy[] = [
         "preview": "Give customers a clear incentive to add a second item to their bag.",
         "blocks": [
             {
-                "kind": "abstract",
-                "text": "The bag already contains a shirt. The design introduces a simple next step: add another suggested item to unlock an exclusive discount. The incentive needs to be understood before the customer acts, and its unlocked state needs to be clear afterward."
+                "kind": "section",
+                "label": "Goal",
+                "thesis": "How to get customers to buy more, easily.",
+                "body": "Macy’s wanted shoppers to buy more items per order. Their hypothesis was that this would happen predominantly on the bag page, where last-minute additions carry less decision fatigue."
             },
             {
                 "kind": "section",
-                "label": "The constraint",
-                "thesis": "Make the condition visible before the reward.",
-                "body": "The suggested item and the locked discount are shown together. Customers can see what they need to add and the price that action will unlock, without leaving the bag."
-            },
-            {
-                "kind": "evidence",
-                "name": "macys-decision",
-                "caption": "The two states isolate the decision: add a second item, then see the exclusive discount become available."
+                "label": "Approach",
+                "thesis": "Add a relevant item to unlock the next.",
+                "body": "Adding cufflinks to a dress-shirt order unlocks an exclusive discount on the same shirt in another color.",
+                "visual": "macys-offer"
             },
             {
                 "kind": "section",
-                "label": "The decision",
-                "thesis": "Keep the change where the customer is looking.",
-                "body": "Confirmation stays on the Add to bag control. The exclusive discount then changes from unavailable to available, keeping the product and its new price in the same location."
-            },
-            {
-                "kind": "section",
-                "label": "The result",
-                "thesis": "Show the updated bag, not just a successful click.",
-                "body": "When the shopper adds the discounted item, the bag shows the new item and its price together."
-            },
-            {
-                "kind": "takeaway",
-                "title": "Reflection",
-                "body": "An incentive is only useful when its condition and reward are equally clear. The locked and unlocked states carry that explanation more effectively than an additional promotional banner."
+                "label": "Result",
+                "thesis": "18% of eligible customers added the discounted item.",
+                "body": "Our machine-learning model identified customers eligible for an exclusive discount, then surfaced relevant products. Of those customers, 18% completed their purchase with the two additional items."
             }
         ]
     },
@@ -196,47 +192,41 @@ export const caseStudies: CaseStudy[] = [
         "title": "Rokt Design Agents",
         "client": "Rokt",
         "year": "2026",
-        "role": "Sole Developer",
-        "duration": "",
+        "role": "Developer",
+        "duration": "1 month",
         "shape": "System",
         "paletteIndex": 0,
         "numbered": false,
         "next": "",
-        "preview": "An autonomous agent creates designs across more than 5,000 accounts. A shared dashboard lets me track builds, review the work, and approve it.",
+        "preview": "An agent builds client mockups from a GTM request, with designer review before approval.",
         "blocks": [
             {
-                "kind": "abstract",
-                "text": "An autonomous designer needs more than a way to start tasks. It needs a visible queue, a readable build state, and a deliberate handoff where I can inspect its work, give feedback, or approve it."
+                "kind": "section",
+                "label": "Problem",
+                "thesis": "Design requests were slowing down deals.",
+                "body": "When Rokt pitches to a new client, the team needs a variety of advertising mockups for approval. As the network expanded, design output slowed and delayed deals. Could AI enable go-to-market (GTM) teams to create and manage these mockups when a new client enters the pipeline?"
             },
             {
                 "kind": "section",
-                "label": "The system",
-                "thesis": "Four stages, one clear owner.",
-                "body": "Queue, Building, For review, and Complete separate work waiting for the agent from work waiting for me. A ticket carries the same account and design task through each stage."
+                "label": "Approach",
+                "thesis": "Let the agent build. Let the designer review.",
+                "body": "The agent uses context from Figma templates and live client pages to build designs requested by GTM. Tickets move through Queue, Building, For review, and Complete. A designer then inspects the output, requests changes, or approves it for the pitch.",
+                "visual": "agent-review"
             },
             {
                 "kind": "section",
-                "label": "The handoff",
-                "thesis": "Review the output before the build metadata.",
-                "body": "I review the generated design alongside three checks. Does it use the account’s typography and colors? Does the layout adapt to the screen? Is the customer’s next action clear?"
-            },
-            {
-                "kind": "evidence",
-                "name": "agent-review",
-                "caption": "I can approve the design or request changes from the same review screen."
-            },
-            {
-                "kind": "section",
-                "label": "The decision",
-                "thesis": "Feedback is part of the workflow.",
-                "body": "Requesting changes sends the ticket back to Building with the reviewer’s feedback. Approval sends it to Complete. These are distinct decisions, rather than a generic done state."
+                "label": "Result",
+                "thesis": "From month-long waits to designs ready by lunch.",
+                "body": "My agent pipeline enabled GTM to own the design approval process with clients, reducing deal timelines from multiple weeks to as little as a single email confirming the mockups look good."
             },
             {
                 "kind": "takeaway",
                 "title": "Reflection",
                 "body": "Autonomy makes the review boundary more important. The system should make the proposed output easy to inspect and leave the final approval unmistakably human."
             }
-        ]
+        ],
+        "team": "Product leadership as advisors",
+        "skills": "Claude Code, AI workflow design, 0–1 development"
     },
     {
         "slug": "branded-layouts",

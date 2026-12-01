@@ -101,3 +101,7 @@
     .pantry-lifted-saved svg { width:1.6cqw; height:2.1cqw; }
 }
 @media(prefers-reduced-motion:reduce) { .pantry-editorial-scene>* { animation:none; } }
+
+/* Fit the opening composition above the title without cropping its lifted UI. */
+.study-column>.pantry-editorial-stage { width:min(100%, calc(var(--study-preview-height) * 1.24)); margin:0 auto 32px; }
+@media(max-width:600px) { .study-column>.pantry-editorial-stage { width:min(100%, calc(var(--study-preview-height) * .53)); } }

@@ -1,5 +1,5 @@
 import IPhoneBezel, { FRAME_W, FRAME_H, SCREEN_X, SCREEN_Y, SCREEN_W, SCREEN_H, SCREEN_R } from "./IPhoneFrame"
-import UberOfferCard, { DINNER_OFFER, OFFERS, UBER_DISPLAY, UBER_TEXT, swapDurations, type SwapPhase } from "./UberOfferCard"
+import UberOfferCard, { BREAKFAST_OFFER, DINNER_OFFER, OFFERS, UBER_DISPLAY, UBER_TEXT, swapDurations, type SwapPhase } from "./UberOfferCard"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import usePausablePlaybackTimer, { usePausableSubtreeAnimations } from "./usePausablePlaybackTimer"
 import { cycleMs, type LoopReporter } from "./LoopProgress"
@@ -385,7 +385,7 @@ export default function UberAdsLoop({
         zoom: "wide", scrollY: TRACKING_MAP_H, animate: false,
     }
     const { index, stage, zoom, sheetOpen, scrollY, cut, tap, animate, phase, pagerIndex } = comparisonMeal ? comparisonState : poster ? { ...TRACKING_POSTER, index: 3, pagerIndex: 3, animate: false } : reduced ? TRACKING_POSTER : frame
-    const offer = dinner ? DINNER_OFFER : comparisonMeal ? { ...OFFERS[index], primary: "Redeem" } : OFFERS[index]
+    const offer = dinner ? DINNER_OFFER : comparisonMeal ? BREAKFAST_OFFER : OFFERS[index]
     const atHome = stage === "home"
     const storeOpen = stage === "store"
     const appAway = stage !== "app"

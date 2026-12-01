@@ -32,7 +32,7 @@ export default function UberOrderComparison() {
             <div className="meal-screen meal-breakfast" aria-hidden="true"><UberAdsLoop comparisonMeal="breakfast" fit="contain" /></div>
             <input ref={range} className="meal-range" type="range" min="0" max="100" value={breakfast}
                 aria-label="Compare breakfast and dinner offers on Uber Eats"
-                aria-valuetext={breakfast + "% breakfast with Starbucks, " + (100 - breakfast) + "% dinner with Disney+"}
+                aria-valuetext={breakfast + "% breakfast with The New York Times, " + (100 - breakfast) + "% dinner with Disney+"}
                 onChange={event => setBreakfast(event.currentTarget.valueAsNumber)} />
             <div className="meal-divider" aria-hidden="true"><span>
                 <svg width="15" height="12" viewBox="0 0 15 12" fill="none" focusable="false">

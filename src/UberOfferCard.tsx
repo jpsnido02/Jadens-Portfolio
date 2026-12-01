@@ -96,6 +96,16 @@ export const OFFERS: Offer[] = [
     },
 ]
 
+// Static editorial comparison; the animated offer sequence stays unchanged.
+export const BREAKFAST_OFFER: Offer = {
+    id: "nyt-news", label: "The New York Times",
+    media: { kind: "none" },
+    headline: "Breakfast is on its way. Catch up on the morning news.",
+    body: "Start your morning with The New York Times while you wait for your order.",
+    primary: "View offer", disclaimer: "Subscription required. Terms apply.",
+    claim: { x: 32, y: 629 }, notNow: { x: 160, y: 629 },
+}
+
 export const DINNER_OFFER: Offer = {
         id: "disney",
         label: "Disney+",
