@@ -100,8 +100,8 @@ export const OFFERS: Offer[] = [
 export const BREAKFAST_OFFER: Offer = {
     id: "nyt-games", label: "NYT Games",
     media: { kind: "bleed", src: `${BASE}/media-nyt-games.png`, h: 130, fit: "contain" },
-    headline: "Breakfast is on its way. Make time for a little play.",
-    body: "Try NYT Games free while you wait for your order.",
+    badge: "Free trial",
+    headline: "Your breakfast’s on the way. Make time for NYT Games.",
     primary: "Start free trial", disclaimer: "Trial eligibility and terms apply.",
     claim: { x: 32, y: 629 }, notNow: { x: 160, y: 629 },
 }
