@@ -125,7 +125,7 @@ export const caseStudies: CaseStudy[] = [
                 "kind": "section",
                 "label": "Approach",
                 "thesis": "Connect the offer to the order.",
-                "body": "Use the vendor, order items, total, and time of day to shape the message. A breakfast order creates a natural moment for a New York Times offer to catch the morning news. A pizza dinner order surfaces a Disney+ trial to watch while you eat."
+                "body": "Use the vendor, order items, total, and time of day to shape the message. A breakfast order creates a natural moment for an NYT Games free trial while the customer waits. A pizza dinner order surfaces a Disney+ trial to watch while you eat."
             },
             {
                 "kind": "evidence",

@@ -36,7 +36,7 @@ export type OfferMedia =
     /** Beside the headline, right-aligned to the card's inset. */
     | { kind: "inline"; src: string; w: number; h: number }
     /** Across the top, edge to edge, above everything. */
-    | { kind: "bleed"; src: string; h: number }
+    | { kind: "bleed"; src: string; h: number; fit?: "contain" }
     | { kind: "none" }
 
 export interface Offer {
@@ -98,11 +98,11 @@ export const OFFERS: Offer[] = [
 
 // Static editorial comparison; the animated offer sequence stays unchanged.
 export const BREAKFAST_OFFER: Offer = {
-    id: "nyt-news", label: "The New York Times",
-    media: { kind: "none" },
-    headline: "Breakfast is on its way. Catch up on the morning news.",
-    body: "Start your morning with The New York Times while you wait for your order.",
-    primary: "View offer", disclaimer: "Subscription required. Terms apply.",
+    id: "nyt-games", label: "NYT Games",
+    media: { kind: "bleed", src: `${BASE}/media-nyt-games.png`, h: 130, fit: "contain" },
+    headline: "Breakfast is on its way. Make time for a little play.",
+    body: "Try NYT Games free while you wait for your order.",
+    primary: "Start free trial", disclaimer: "Trial eligibility and terms apply.",
     claim: { x: 32, y: 629 }, notNow: { x: 160, y: 629 },
 }
 
@@ -367,12 +367,12 @@ export default function UberOfferCard({ offer, index, px, swapMs, animate, tap, 
                     alt=""
                     style={{
                         position: "absolute",
-                        left: "-5%",
-                        top: "-5%",
-                        width: "110%",
+                        left: bleed.fit === "contain" ? 0 : "-5%",
+                        top: bleed.fit === "contain" ? 0 : "-5%",
+                        width: bleed.fit === "contain" ? "100%" : "110%",
                         maxWidth: "none",
-                        height: px(bleed.h * 1.1),
-                        objectFit: "cover",
+                        height: px(bleed.h * (bleed.fit === "contain" ? 1 : 1.1)),
+                        objectFit: bleed.fit ?? "cover",
                         display: "block",
                         animation: "none",
                     }}

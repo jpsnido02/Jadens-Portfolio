@@ -644,7 +644,7 @@ export default function UberAdsLoop({
                                                         index={index}
                                                         phase={phase}
                                                         pagerIndex={pagerIndex}
-                                                        primaryWidth={comparisonMeal ? px(80) : undefined}
+                                                        primaryWidth={comparisonMeal ? px(dinner ? 80 : 118) : undefined}
                                                         px={px}
                                                         swapMs={PAGE_MS}
                                                         animate={animate}
