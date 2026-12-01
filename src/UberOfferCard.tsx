@@ -101,7 +101,7 @@ export const BREAKFAST_OFFER: Offer = {
     id: "nyt-games", label: "NYT Games",
     media: { kind: "bleed", src: `${BASE}/media-nyt-games.png`, h: 130, fit: "contain" },
     badge: "Free trial",
-    headline: "Your breakfast’s on the way. Make time for NYT Games.",
+    headline: "Your breakfast’s on the way. Make time for a quick crossword.",
     primary: "Start free trial", disclaimer: "Trial eligibility and terms apply.",
     claim: { x: 32, y: 629 }, notNow: { x: 160, y: 629 },
 }
