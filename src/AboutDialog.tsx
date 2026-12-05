@@ -4,9 +4,9 @@ import { IntroIcon, SiteIcon, resolveIntroIcon } from "./icons"
 import "./about.css"
 
 const track = {
-    id: "3wRO9Pt5iPbZTs8YT1x69Q",
-    title: "Just A Little Bit More",
-    artist: "Mau P",
+    id: "3qOuySPLpVyBXLuTNMgbRj",
+    title: "On Hold (Jamie xx Remix)",
+    artist: "The xx",
 }
 
 const dailyToolRows = [
