@@ -502,7 +502,8 @@ html[data-page="home"] #root { overflow:hidden; }
 .intro-details strong { color:var(--gallery-ink); font-weight:620; }
 @media(max-width:720px) {
     .intro-greeting img { width:36px; height:36px; }
-    .intro-details .building-status { font-size:14px; }
+    .intro-details .building-status { font-size:14px; white-space:nowrap; }
+    .current-work-detail { display:none; }
     .wordmark img { width:36px; height:36px; }
 }
 .current-work-dot { width:8px; height:8px; flex:none; margin:0; border-radius:50%; background:#22a06b; }

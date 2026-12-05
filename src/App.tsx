@@ -172,7 +172,7 @@ export default function App() {
                 <h1>I create designs that{" "}<ClickWord /></h1>
                 <div className="intro-details">
                     <p className="intro-description">A <strong>product designer</strong> fluent in working across every step of the product lifecycle. From ideation to prototype to code.</p>
-                    <p className="building-status"><span className="current-work-dot" aria-hidden="true"/><span>Currently building AI systems for advertisements at Rokt</span></p>
+                    <p className="building-status"><span className="current-work-dot" aria-hidden="true"/><span>Currently building<span className="current-work-detail"> AI systems for advertisements</span> at Rokt</span></p>
                 </div>
             </section>
             <div className="project-grid">
