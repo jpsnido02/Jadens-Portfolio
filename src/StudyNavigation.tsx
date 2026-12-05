@@ -36,12 +36,17 @@ export default function StudyNavigation({ chapters }: { chapters: StudyChapter[]
         return () => { target.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); observer.disconnect(); cancelAnimationFrame(frame) }
     }, [chapters])
     const activeTick = Math.round(position.progress * 44)
-    return <aside className="study-navigation"><nav ref={nav} className="study-ticker" aria-label="Case study sections">
-        <div className="study-ticker-scale" aria-hidden="true">{Array.from({length:45},(_,i) => <span key={i} className={i === activeTick ? "is-current" : i < activeTick ? "is-read" : ""}/>)}</div>
-        <div className="study-ticker-links">{chapters.map(chapter => <a key={chapter.id} href={`#${chapter.id}`} aria-current={position.active === chapter.id ? "location" : undefined} onClick={event => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-            event.preventDefault()
-            document.getElementById(chapter.id)?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"})
-        }}>{chapter.label}</a>)}</div>
-    </nav></aside>
+    return <aside className="study-navigation">
+        <div className="study-reading-line" role="progressbar" aria-label="Reading progress" aria-valuenow={Math.round(position.progress * 100)}>
+            <div style={{ transform: `scaleX(${position.progress})` }} />
+        </div>
+        <nav ref={nav} className="study-ticker" aria-label="Case study sections">
+            <div className="study-ticker-scale" aria-hidden="true">{Array.from({length:45},(_,i) => <span key={i} className={i === activeTick ? "is-current" : i < activeTick ? "is-read" : ""}/>)}</div>
+            <div className="study-ticker-links">{chapters.map(chapter => <a key={chapter.id} href={`#${chapter.id}`} aria-current={position.active === chapter.id ? "location" : undefined} onClick={event => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                event.preventDefault()
+                document.getElementById(chapter.id)?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"})
+            }}>{chapter.label}</a>)}</div>
+        </nav>
+    </aside>
 }

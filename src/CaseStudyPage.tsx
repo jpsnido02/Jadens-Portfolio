@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { bySlug } from "./caseStudies"
-import { intro } from "./content"
 import { visibleProjects, projectLabels, nextProjectSlug, projectSlug, isProjectLocked } from "./portfolioCatalog"
 import ProjectCover from "./ProjectCover"
 import ProjectEvidence from "./ProjectEvidence"
@@ -36,14 +35,14 @@ export default function CaseStudyPage({ slug, embedded = false, appearance, play
         <a href="../../">Back to all work</a>
         <header className="study-masthead">
             <h1>{study.title}</h1>
-            <p className="study-summary"><SiteIcon name="lock" size={14} /> This case study is locked.</p>
+            <p className="study-summary"><SiteIcon name="lock" size={14} /> This case study is unavailable.</p>
         </header>
     </main>
     const type = study.shape === "Iteration" ? "experiment" : study.shape === "System" ? "system" : "showcase"
     const abstract = study.blocks.find(block => block.kind === "abstract")
     const reflection = study.blocks.find(block => block.kind === "takeaway")
     const nextSlug = nextProjectSlug(slug)
-    const next = bySlug(nextSlug)
+    const next = slug === "uber-ads" ? undefined : bySlug(nextSlug)
     const isPantry = slug === "pantry-notes"
     const preview = <figure id={`${slug}-${isPantry ? "demo" : "opening"}`} className="study-opening" aria-label={project.description}><div className="study-hero reader-hero"><ProjectCover project={project} index={visibleProjects.indexOf(project)} live={active} interactive={slug === "kalshi-dynamic-ads"}/><button type="button" className="study-expand" aria-label="Expand preview" aria-haspopup="dialog" onClick={() => setExpanded("project")}><SiteIcon name="expand" size={18}/></button></div></figure>
     return <main className={`study-page study-page--${type}${!embedded ? " study-page--standalone" : ""}${isPantry ? " study-page--pantry" : ""}`} data-project={slug} data-appearance={theme} style={style}>
@@ -58,12 +57,7 @@ export default function CaseStudyPage({ slug, embedded = false, appearance, play
                 if (block.kind === "section") return <div key={index}><section id={`${slug}-section-${index}`} className={`study-section${block.visual ? " study-section--visual" : ""}`}><div className="study-section-heading"><h2>{block.thesis ?? block.label}</h2>{block.visual && block.body && <p>{block.body}</p>}</div>{block.visual ? <figure className="study-inline-evidence"><ProjectEvidence name={block.visual}/></figure> : block.body && <p>{block.body}</p>}</section>{isPantry && index === 1 && preview}</div>
                 if (block.kind === "evidence") return <figure className="study-evidence" key={index} aria-label={block.caption}><ProjectEvidence name={block.name} playing={active}/></figure>
                 if (block.kind === "takeaway") return null
-                if (block.kind === "confidential") {
-                    const email = intro.links.find(link => link.url.startsWith("mailto:"))
-                    return <p key={index} className="study-disclosure">
-                        {block.text}{block.contact && <> {email ? <a href={email.url}>{block.contact}</a> : block.contact}</>}
-                    </p>
-                }
+                if (block.kind === "confidential") return <p key={index} className="study-disclosure">{block.text}</p>
                 if (block.kind === "figure" && block.src) return <figure className="study-evidence" key={index} aria-label={block.caption}><button className="study-image-button" type="button" onClick={() => setExpanded(block.src!)} aria-label={`Expand ${block.alt ?? "project image"}`}><img src={block.src} alt={block.alt ?? ""} loading="lazy"/></button></figure>
                 return null
             })}</div>

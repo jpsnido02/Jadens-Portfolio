@@ -50,4 +50,3 @@
 .ebay-dpa--compact .ebay-dpa-product-price { font-size:12px; line-height:18px; }
 .ebay-dpa--compact .ebay-dpa-actions { left:18px; right:18px; bottom:26px; gap:10px; }
 .ebay-dpa--compact .ebay-dpa-shop,.ebay-dpa--compact .ebay-dpa-decline { min-height:48px; font-size:19px; }
-@media(max-width:600px) { .portfolio:not(.is-reading) [data-project="rokt-catalog"] .tile-visual { aspect-ratio:.59; } }

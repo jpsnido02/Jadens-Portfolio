@@ -12,7 +12,7 @@ export type Block =
     /** One sentence, ≤20 words. The largest type in the body. */
     | { kind: "thesis"; text: string }
     /** What is simplified, redacted or recreated, and why. */
-    | { kind: "confidential"; text: string; contact?: string }
+    | { kind: "confidential"; text: string }
     /** Small label → optional one-line thesis → optional body. */
     | { kind: "section"; label: string; thesis?: string; body?: string; visual?: "macys-offer" | "agent-review" }
     | {
@@ -117,8 +117,7 @@ export const caseStudies: CaseStudy[] = [
         "blocks": [
             {
                 "kind": "confidential",
-                "text": "The details of this project are confidential.",
-                "contact": "Please reach out if you’d like to learn more."
+                "text": "Further details are restricted under an NDA."
             }
         ],
         "team": "Product designers, AI engineers, and a PM",
