@@ -1,5 +1,6 @@
 @property --click-front { syntax:"<number>"; inherits:true; initial-value:0; }
 @property --click-back { syntax:"<number>"; inherits:true; initial-value:0; }
+@property --click-peek-front { syntax:"<number>"; inherits:false; initial-value:0; }
 /* Fill 0–600ms; hold 600–900ms; erase 900–1800ms; line returns 1100–2000ms. */
 .portfolio .click-word {
     appearance:none; display:inline-block; vertical-align:baseline; position:relative;
@@ -16,22 +17,47 @@
     clip-path:inset(0 clamp(0px,calc(var(--glyph-right) + .24em - (var(--word-width) + .24em) * var(--click-front)),calc(var(--glyph-width) + .24em)) 0 clamp(0px,calc((var(--word-width) + .24em) * var(--click-back) - var(--glyph-left)),calc(var(--glyph-width) + .24em)));
 }
 .click-line-track { position:absolute; left:0; right:0; bottom:-.1em; height:.09em; min-height:3px; overflow:hidden; pointer-events:none; }
-.click-line { display:block; width:100%; height:100%; background:var(--click-colors); }
-/* Original palette. Only the light-theme orange letter fill is deepened for contrast. */
+.click-line {
+    display:block;
+    width:100%;
+    height:100%;
+    background:var(--click-colors);
+    transform:translateX(var(--click-line-rest));
+}
+@media (hover:hover) and (pointer:fine) {
+    .click-word { transition:--click-peek-front 125ms ease; }
+    .click-word:hover {
+        --click-peek-front:var(--click-peek, .35);
+        transition-duration:160ms;
+    }
+}
+/* The letter fill and underline share the theme's orange. */
 .click-word { --click-cycle:2000ms; --click-ease:cubic-bezier(.65,0,.35,1);
-    --click-forward:linear-gradient(90deg,var(--click-tangerine) 0 var(--click-first-stop,33.333%),var(--click-raspberry) var(--click-first-stop,33.333%) var(--click-second-stop,66.666%),var(--click-violet) var(--click-second-stop,66.666%) 100%);
-    --click-reverse:linear-gradient(90deg,var(--click-violet) 0 var(--click-first-stop,33.333%),var(--click-raspberry) var(--click-first-stop,33.333%) var(--click-second-stop,66.666%),var(--click-tangerine) var(--click-second-stop,66.666%) 100%);
-    --click-colors:var(--click-forward); --click-ribbon:var(--click-reverse);
-    --click-ink-ribbon:linear-gradient(90deg,var(--click-violet) 0 var(--click-first-stop,33.333%),var(--click-raspberry) var(--click-first-stop,33.333%) var(--click-second-stop,66.666%),var(--accent-ink-tangerine,#ec6b25) var(--click-second-stop,66.666%) 100%);
+    --click-front:var(--click-peek-front,0);
+    --click-line-shift:calc(-1 * var(--click-first-stop,33.333%) / var(--click-peek,.35));
+    --click-line-rest:calc(var(--click-line-shift) * var(--click-peek-front,0));
+    --click-ink-stop:min(var(--click-second-stop,66.666%),calc((1 - var(--click-front)) * 100%));
+    --click-colors:linear-gradient(90deg,var(--click-tangerine) 0 var(--click-first-stop,33.333%),var(--click-raspberry) var(--click-first-stop,33.333%) var(--click-second-stop,66.666%),var(--click-violet) var(--click-second-stop,66.666%) 100%);
+    --click-ink-ribbon:linear-gradient(90deg,var(--click-violet) 0 var(--click-first-stop,33.333%),var(--click-raspberry) var(--click-first-stop,33.333%) var(--click-ink-stop),var(--click-tangerine) var(--click-ink-stop) 100%);
 }
 .click-word.is-running .click-line { animation:click-line-cycle var(--click-cycle) var(--click-ease) forwards; }
 .click-word.is-running .click-letter { animation:click-letter-hop 380ms var(--click-ease) both; animation-delay:calc(var(--letter-index)*70ms); }
-.click-word.is-running { animation:click-transfer var(--click-cycle) var(--click-ease) forwards; }
+.click-word.is-running {
+    --click-line-depart:calc(var(--click-line-shift) * var(--click-start,0));
+    --click-ink-stop:var(--click-second-stop,66.666%);
+    animation:click-transfer var(--click-cycle) var(--click-ease) forwards;
+}
+.click-word.is-running[data-primed] {
+    /* Match the hover's orange edge on contact, then let the pink catch up. */
+    --click-orange-start:calc((1 - var(--click-start,0)) * 100%);
+    --click-ink-stop:min(var(--click-second-stop,66.666%),calc(var(--click-orange-start) + (var(--click-front) - var(--click-start,0)) * 100%));
+    animation-name:click-transfer-primed;
+}
 @keyframes click-line-cycle {
-    0% { transform:translateX(0); clip-path:inset(0); }
-    30%,54.9999% { transform:translateX(calc(-100% - 2px)); clip-path:inset(0); }
-    55% { transform:translateX(calc(100% + 2px)); clip-path:inset(0); }
-    100% { transform:translateX(0); clip-path:inset(0); }
+    0% { transform:translateX(var(--click-line-depart)); }
+    30%,54.9999% { transform:translateX(calc(-100% - 2px)); }
+    55% { transform:translateX(calc(100% + 2px)); }
+    100% { transform:translateX(var(--click-line-rest)); }
 }
 @keyframes click-letter-hop {
     0%,100% { transform:translateY(0); }
@@ -42,9 +68,15 @@
     30%,45% { --click-front:1; --click-back:0; }
     90%,100% { --click-front:1; --click-back:1; }
 }
+@keyframes click-transfer-primed {
+    0% { --click-front:var(--click-start,0); --click-back:0; }
+    23%,45% { --click-front:1; --click-back:0; }
+    90%,100% { --click-front:1; --click-back:1; }
+}
 .motion-paused .click-word,.motion-paused .click-word *, .motion-paused .click-word *::before { animation-play-state:paused!important; }
 @media(prefers-reduced-motion:reduce) {
+    .click-word:hover { --click-peek-front:0; }
     .click-word.is-running .click-letter { animation:none; }
-    .click-word.is-running { animation:none; --click-front:1; --click-back:0; }
+    .click-word.is-running,.click-word.is-running[data-primed] { animation:none; --click-front:1; --click-back:0; }
     .click-word.is-running .click-line { animation:none; opacity:0; }
 }
