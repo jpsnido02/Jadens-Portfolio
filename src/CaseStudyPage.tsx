@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { bySlug } from "./caseStudies"
+import { intro } from "./content"
 import { visibleProjects, projectLabels, nextProjectSlug, projectSlug } from "./portfolioCatalog"
 import ProjectCover from "./ProjectCover"
 import ProjectEvidence from "./ProjectEvidence"
@@ -50,7 +51,12 @@ export default function CaseStudyPage({ slug, embedded = false, appearance, play
                 if (block.kind === "section") return <div key={index}><section id={`${slug}-section-${index}`} className={`study-section${block.visual ? " study-section--visual" : ""}`}><div className="study-section-heading"><h2>{block.thesis ?? block.label}</h2>{block.visual && block.body && <p>{block.body}</p>}</div>{block.visual ? <figure className="study-inline-evidence"><ProjectEvidence name={block.visual}/></figure> : block.body && <p>{block.body}</p>}</section>{isPantry && index === 1 && preview}</div>
                 if (block.kind === "evidence") return <figure className="study-evidence" key={index} aria-label={block.caption}><ProjectEvidence name={block.name} playing={active}/></figure>
                 if (block.kind === "takeaway") return null
-                if (block.kind === "confidential") return <p key={index} className="study-disclosure">{block.text}</p>
+                if (block.kind === "confidential") {
+                    const email = intro.links.find(link => link.url.startsWith("mailto:"))
+                    return <p key={index} className="study-disclosure">
+                        {block.text}{block.contact && <> {email ? <a href={email.url}>{block.contact}</a> : block.contact}</>}
+                    </p>
+                }
                 if (block.kind === "figure" && block.src) return <figure className="study-evidence" key={index} aria-label={block.caption}><button className="study-image-button" type="button" onClick={() => setExpanded(block.src!)} aria-label={`Expand ${block.alt ?? "project image"}`}><img src={block.src} alt={block.alt ?? ""} loading="lazy"/></button></figure>
                 return null
             })}</div>
