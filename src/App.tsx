@@ -171,7 +171,7 @@ export default function App() {
                 <p className="intro-greeting"><img src="/avatar.png" alt="" width="42" height="42" /> Hi, I’m Jaden</p>
                 <h1>I create designs that{" "}<ClickWord /></h1>
                 <div className="intro-details">
-                    <p className="intro-description">A <strong>product designer</strong> comfortable working at every step of the product lifecycle. From ideation to prototype to code.</p>
+                    <p className="intro-description">A <strong>product designer</strong> fluent at working across every step of the product lifecycle. From ideation to prototype to code.</p>
                     <p className="building-status"><span className="current-work-dot" aria-hidden="true"/><span>Currently building AI systems for advertisements at <strong>Rokt</strong></span></p>
                 </div>
             </section>
