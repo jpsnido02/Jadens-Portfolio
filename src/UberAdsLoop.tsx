@@ -86,8 +86,10 @@ const NOMINAL_CARD_H = 250
  */
 const ICON = 59
 const ICON_R = 13
-const UBER_SLOT = { x: 28.5, y: 577 }
-const STORE_SLOT = { x: 119.5, y: 577 }
+// The 2× home-screen capture is 852 points tall before fitting to the phone.
+const HOME_ICON_TOP = 577 * SCREEN_H / 852
+const UBER_SLOT = { x: 28.5, y: HOME_ICON_TOP }
+const STORE_SLOT = { x: 119.5, y: HOME_ICON_TOP }
 
 const HOME_ZOOM = 1.12
 const APPLE_EASE = "cubic-bezier(0.32, 0.72, 0, 1)"
