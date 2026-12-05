@@ -171,8 +171,8 @@ export default function App() {
                 <p className="intro-greeting"><img src="/avatar.png" alt="" width="42" height="42" /> Hi, I’m Jaden</p>
                 <h1>I create designs that{" "}<ClickWord /></h1>
                 <div className="intro-details">
-                    <p className="intro-description">A product designer comfortable working at every step of the product lifecycle. From ideation to prototype to code.</p>
-                    <p className="building-status"><span className="current-work-dot" aria-hidden="true"/><span>Currently building AI systems for advertisements at Rokt</span></p>
+                    <p className="intro-description">A <strong>product designer</strong> comfortable working at every step of the product lifecycle. From ideation to prototype to code.</p>
+                    <p className="building-status"><span className="current-work-dot" aria-hidden="true"/><span>Currently building AI systems for advertisements at <strong>Rokt</strong></span></p>
                 </div>
             </section>
             <div className="work-heading"><span>WORK PROJECTS <span className="project-count">{String(workCount).padStart(2, "0")}</span></span><button className="motion-control" aria-pressed={motion} onClick={() => setMotion(!motion)}><SiteIcon name={motion ? "pause" : "play"} size={12} /> <span>{motion ? "Motion on" : "Motion paused"}</span></button></div>

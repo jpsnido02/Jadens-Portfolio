@@ -28,7 +28,7 @@
 .project-cover { font-family: "Plus Jakarta Sans", Arial, sans-serif; }
 
 /* A lighter editorial hierarchy, scoped outside the product demonstrations. */
-.portfolio .gallery-intro h1,
+.portfolio .gallery-intro h1 { font-weight: 600; }
 .portfolio .about-card h2,
 .study-page .study-masthead h1 {
     font-weight: 550;
