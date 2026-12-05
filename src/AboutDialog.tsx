@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react"
+import { useLayoutEffect, useRef } from "react"
 import { intro } from "./content"
 import { IntroIcon, SiteIcon, resolveIntroIcon } from "./icons"
 import "./about.css"
@@ -24,7 +24,6 @@ const dailyToolRows = [
 
 export default function AboutDialog({ onClose }: { onClose: () => void }) {
     const dialog = useRef<HTMLDialogElement>(null)
-    const [toolsPaused, setToolsPaused] = useState(false)
 
     useLayoutEffect(() => {
         const panel = dialog.current
@@ -47,19 +46,12 @@ export default function AboutDialog({ onClose }: { onClose: () => void }) {
             </header>
             <div className="about-grid">
                 <section className="about-tile about-profile" aria-label="My work at Rokt">
-                    <img src="/avatar.png" alt="" width="88" height="88" />
+                    <img src="/avatar.png" alt="" width="144" height="144" />
                     <p>I work on commerce experiences, design systems, and tools that help teams move from an idea to something real.</p>
                 </section>
                 <section className="about-tile about-tools" aria-labelledby="about-tools-title">
-                    <div className="about-tools-heading">
-                        <h3 id="about-tools-title">Tools I use daily</h3>
-                        <button className="about-tools-toggle" type="button"
-                            aria-label={toolsPaused ? "Play tool slideshow" : "Pause tool slideshow"}
-                            onClick={() => setToolsPaused(paused => !paused)}>
-                            <SiteIcon name={toolsPaused ? "play" : "pause"} size={12} />
-                        </button>
-                    </div>
-                    <div className="about-tools-rows" data-paused={toolsPaused}>
+                    <h3 id="about-tools-title">Tools I use daily</h3>
+                    <div className="about-tools-rows">
                         {dailyToolRows.map(row => <div className="about-tool-row" key={row[0].name}>
                             <div className="about-tool-strip">
                                 {["original", "repeat"].map(copy => <ul key={copy} aria-hidden={copy === "repeat" || undefined}>
