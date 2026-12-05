@@ -4,7 +4,6 @@
 :is(
     .contact-link,
     .gallery-header nav > button,
-    .motion-control,
     .footer-links > button,
     .reader-toolbar > button,
     .project-close,
@@ -26,7 +25,7 @@
 }
 
 /* Text-only actions still get a softly shaped keyboard focus treatment. */
-:is(.gallery-header nav > button, .motion-control, .study-topbar > a,
+:is(.gallery-header nav > button, .study-topbar > a,
     .study-lightbox-toolbar > button) {
     border-radius: 8px;
 }
