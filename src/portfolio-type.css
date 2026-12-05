@@ -40,8 +40,6 @@
     font-weight: 500;
 }
 .portfolio .gallery-header nav,
-.portfolio .work-heading,
-.portfolio .project-group-heading,
 .portfolio .footer-links,
 .portfolio .reader-toolbar,
 .study-page .study-section h3 {
@@ -49,7 +47,6 @@
 }
 .portfolio .intro-details .intro-description,
 .portfolio .intro-details .building-status,
-.portfolio .motion-control span,
 .portfolio .project-badge,
 .study-page .study-facts dd {
     font-weight: 400;

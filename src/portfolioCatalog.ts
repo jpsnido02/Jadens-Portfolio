@@ -3,10 +3,11 @@ import { personalProjects } from "./personalProjects"
 
 export const projectOrder = ["uber-ads", "agent-design-operations", "macys-bag-page", "kalshi-dynamic-ads", "branded-layouts", "rokt-catalog", "expedia-1p-3p", "pantry-notes", "thought-atlas"]
 export const projectSlug = (link = "") => link.split("/").filter(Boolean).pop() ?? ""
+export const isProjectLocked = (slug: string) => personalProjects.some(project => projectSlug(project.link) === slug)
 export const visibleProjects = projectOrder.flatMap(slug => [...work, ...personalProjects].filter(project => projectSlug(project.link) === slug))
 export const projectLabels: Record<string, string> = {"uber-ads":"Uber Eats", "agent-design-operations":"Design Agents", "kalshi-dynamic-ads":"Kalshi", "macys-bag-page":"Macy’s", "branded-layouts":"Branded Offers", "expedia-1p-3p":"Expedia", "pantry-notes":"Pantry Notes", "thought-atlas":"Thought Atlas"}
-// External showcases belong in the gallery, but have no internal study to open.
-const studyOrder = visibleProjects.filter(project => !/^https?:/.test(project.link ?? "")).map(project => projectSlug(project.link))
+// External and locked projects appear in the gallery without a case-study link.
+const studyOrder = visibleProjects.filter(project => !/^https?:/.test(project.link ?? "") && !isProjectLocked(projectSlug(project.link))).map(project => projectSlug(project.link))
 export const nextProjectSlug = (slug: string) => studyOrder[(studyOrder.indexOf(slug) + 1) % studyOrder.length]
 
 export const projectBadges: Record<string, { brand: string; description: string }> = {

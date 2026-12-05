@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { bySlug } from "./caseStudies"
 import { intro } from "./content"
-import { visibleProjects, projectLabels, nextProjectSlug, projectSlug } from "./portfolioCatalog"
+import { visibleProjects, projectLabels, nextProjectSlug, projectSlug, isProjectLocked } from "./portfolioCatalog"
 import ProjectCover from "./ProjectCover"
 import ProjectEvidence from "./ProjectEvidence"
 import StudyNavigation from "./StudyNavigation"
@@ -32,6 +32,13 @@ export default function CaseStudyPage({ slug, embedded = false, appearance, play
             ...(study?.blocks.some(block => block.kind === "takeaway") ? [{id:`${slug}-reflection`,label:"Reflection"}] : [])]
     }, [slug, study])
     if (!study || !project) return <main className="study-page" style={style}><a href="../../">Back to all work</a><h1>This project is not currently featured.</h1></main>
+    if (isProjectLocked(slug)) return <main className="study-page" style={style}>
+        <a href="../../">Back to all work</a>
+        <header className="study-masthead">
+            <h1>{study.title}</h1>
+            <p className="study-summary"><SiteIcon name="lock" size={14} /> This case study is locked.</p>
+        </header>
+    </main>
     const type = study.shape === "Iteration" ? "experiment" : study.shape === "System" ? "system" : "showcase"
     const abstract = study.blocks.find(block => block.kind === "abstract")
     const reflection = study.blocks.find(block => block.kind === "takeaway")

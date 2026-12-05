@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react"
 import { flushSync } from "react-dom"
 import { intro, projects as workProjects } from "./content"
-import { visibleProjects, projectBadges } from "./portfolioCatalog"
+import { visibleProjects, projectBadges, isProjectLocked } from "./portfolioCatalog"
 import { bySlug } from "./caseStudies"
 import CaseStudyPage from "./CaseStudyPage"
 import ProjectCover from "./ProjectCover"
@@ -17,7 +17,7 @@ const workCount = projects.filter(project => workProjects.includes(project)).len
 const slugs = projects.map(p => p.link?.split("/").filter(Boolean).pop() ?? "")
 function selectedFromURL() {
     const slug = new URLSearchParams(location.search).get("project")
-    return slug && bySlug(slug) ? slug : null
+    return slug && !isProjectLocked(slug) && bySlug(slug) ? slug : null
 }
 let transitionVersion = 0
 let activeTransition: ViewTransition | undefined
@@ -48,7 +48,7 @@ export default function App() {
     const previousSelected = useRef<string | null>(selected)
     const projectTiles = useRef(new Map<string, HTMLElement>())
     const select = (slug: string | null, push = true) => {
-        if (slug === selectedRef.current) return
+        if (slug === selectedRef.current || (slug && isProjectLocked(slug))) return
         if (!selectedRef.current) galleryPosition.current = gallery.current?.scrollTop ?? 0
         if (slug) hasOpenedProject.current = true
         selectedRef.current = slug
@@ -171,17 +171,19 @@ export default function App() {
                 <p className="intro-greeting"><img src="/avatar.png" alt="" width="42" height="42" /> Hi, I’m Jaden</p>
                 <h1>I create designs that{" "}<ClickWord /></h1>
                 <div className="intro-details">
-                    <p className="intro-description">A <strong>product designer</strong> comfortable working at every step of the product lifecycle. From ideation to prototype to code.</p>
+                    <p className="intro-description">A <strong>product designer</strong> fluent at working across every step of the product lifecycle. From ideation to prototype to code.</p>
                     <p className="building-status"><span className="current-work-dot" aria-hidden="true"/><span>Currently building AI systems for advertisements at <strong>Rokt</strong></span></p>
                 </div>
             </section>
-            <div className="work-heading"><span>WORK PROJECTS <span className="project-count">{String(workCount).padStart(2, "0")}</span></span><button className="motion-control" aria-pressed={motion} onClick={() => setMotion(!motion)}><SiteIcon name={motion ? "pause" : "play"} size={12} /> <span>{motion ? "Motion on" : "Motion paused"}</span></button></div>
             <div className="project-grid">
                 {projects.map((project, index) => {
                     const external = project.link?.startsWith("https://")
-                    return <Fragment key={project.title}>{index === workCount && <h2 className="project-group-heading">PERSONAL PROJECTS <span>{String(projects.length - workCount).padStart(2, "0")}</span></h2>}<a ref={(element: HTMLElement | null) => { if (element) projectTiles.current.set(slugs[index], element); else projectTiles.current.delete(slugs[index]) }} data-project={slugs[index]} href={external ? project.link : `?project=${slugs[index]}`} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} className={`project-tile ${selected === slugs[index] ? "is-selected" : ""}`} onClick={external ? undefined : event => open(event as MouseEvent<HTMLAnchorElement>, slugs[index])} onPointerEnter={project.component === "macys-bag" ? () => setMacysReplay(value => value + 1) : undefined} onFocus={project.component === "macys-bag" ? () => setMacysReplay(value => value + 1) : undefined} aria-current={selected === slugs[index] ? "page" : undefined} aria-label={`${project.title}${project.link?.startsWith("https://") ? ", explore Rokt Catalog (opens in a new tab)" : ""}${project.comingSoon ? ", case study in progress" : ""}`} style={{ "--tile-index": index } as CSSProperties}>
+                    const locked = isProjectLocked(slugs[index])
+                    const Tile = locked ? "article" : "a"
+                    return <Fragment key={project.title}>{index === workCount && <hr className="project-group-divider" />}<Tile ref={(element: HTMLElement | null) => { if (element) projectTiles.current.set(slugs[index], element); else projectTiles.current.delete(slugs[index]) }} data-project={slugs[index]} href={locked ? undefined : external ? project.link : `?project=${slugs[index]}`} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} className={`project-tile${locked ? " project-tile--locked" : ""}${selected === slugs[index] ? " is-selected" : ""}`} onClick={locked || external ? undefined : event => open(event as MouseEvent<HTMLAnchorElement>, slugs[index])} onPointerEnter={project.component === "macys-bag" ? () => setMacysReplay(value => value + 1) : undefined} onFocus={project.component === "macys-bag" ? () => setMacysReplay(value => value + 1) : undefined} aria-current={selected === slugs[index] ? "page" : undefined} aria-label={`${project.title}${project.link?.startsWith("https://") ? ", explore Rokt Catalog (opens in a new tab)" : ""}${project.comingSoon ? ", case study in progress" : ""}`} style={{ "--tile-index": index } as CSSProperties}>
                     <div className="project-tile-snapshot" style={{ viewTransitionName: `project-${index}`, viewTransitionClass: "project-card" } as CSSProperties}>
                     <div className="tile-visual gallery-preview" hidden={Boolean(selected)}><ProjectCover project={project} index={Math.max(0, workProjects.indexOf(project))} live={motion && !selected && !navigationBusy} focused replayKey={project.component === "macys-bag" ? macysReplay : 0} /><div className="project-badges"><span className="project-badge">{projectBadges[slugs[index]]?.brand ?? project.title}</span><span className="project-badge">{projectBadges[slugs[index]]?.description ?? project.category}</span></div></div>
+                    {locked && <span className="project-lock"><SiteIcon name="lock" size={12} /><span>Locked</span></span>}
                     {selected && <div className="tile-visual rail-mark" title={project.title}>
                         <ProjectRailMark slug={slugs[index]} title={project.title} />
                         {selected === slugs[index] && <span className="rail-selected-name" aria-hidden="true">
@@ -189,7 +191,7 @@ export default function App() {
                         </span>}
                     </div>}
                     </div>
-                </a></Fragment>})}
+                </Tile></Fragment>})}
             </div>
             <footer className="gallery-footer"><div className="footer-links">{intro.links.map(link => <a key={link.label} href={link.url} target={link.url.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer">{link.label}</a>)}<button onClick={toggle}>{theme === "dark" ? "Light" : "Dark"} mode <SiteIcon name={theme === "dark" ? "sun" : "moon"} size={13} /></button></div><p>© Jaden Snyder 2026</p></footer>
         </div>
@@ -199,7 +201,7 @@ export default function App() {
             <div className="reader-scroll" ref={reader} onClick={event => {
                 const link = (event.target as HTMLElement).closest("a")
                 const match = link?.getAttribute("href")?.match(/^\.\.\/([^/]+)\/$/)
-                if (match && bySlug(match[1]) && !event.metaKey && !event.ctrlKey) { event.preventDefault(); select(match[1]) }
+                if (match && !isProjectLocked(match[1]) && bySlug(match[1]) && !event.metaKey && !event.ctrlKey) { event.preventDefault(); select(match[1]) }
             }}>
                 <div key={selected} className="reader-content" style={{animation:"none"}}>
                     
