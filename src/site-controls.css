@@ -12,8 +12,7 @@
     .tile-open,
     .study-topbar > a,
     .study-topbar > div > button,
-    .study-lightbox-toolbar > button,
-    .visitor-gate-card > button
+    .study-lightbox-toolbar > button
 ) {
     corner-shape: superellipse(1.15);
 }

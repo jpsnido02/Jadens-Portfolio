@@ -504,14 +504,14 @@ html[data-page="home"] #root { overflow:hidden; }
 .gallery-header .wordmark { display:flex; align-items:center; justify-content:center; width:44px; height:44px; }
 .wordmark img { display:block; width:42px; height:42px; object-fit:contain; }
 .intro-details { display:flex; flex-direction:column; align-items:center; gap:12px; }
-.intro-description { max-width:48ch; margin:0; color:var(--gallery-muted); font-size:clamp(14px, 1.4vw, 17px); line-height:1.6; text-wrap:pretty; }
-.intro-details .building-status { display:flex; align-items:baseline; justify-content:center; gap:8px; margin:0; color:var(--gallery-muted); font-size:13px; line-height:1.5; }
+.intro-description { max-width:48ch; margin:0; color:var(--gallery-muted); font-size:clamp(16px, 1.65vw, 20px); line-height:1.6; text-wrap:pretty; }
+.intro-details .building-status { display:flex; align-items:baseline; justify-content:center; gap:8px; margin:0; color:var(--gallery-muted); font-size:16px; line-height:1.5; }
 @media(max-width:720px) {
     .intro-greeting img { width:36px; height:36px; }
-    .intro-details .building-status { font-size:12px; }
+    .intro-details .building-status { font-size:14px; }
     .wordmark img { width:36px; height:36px; }
 }
-.current-work-dot { width:6px; height:6px; flex:none; margin:0; border-radius:50%; background:var(--homepage-primary); }
+.current-work-dot { width:8px; height:8px; flex:none; margin:0; border-radius:50%; background:#22a06b; }
 .photo-composition>picture { display:block; width:100%; height:100%; }
 
 /* Macy's: make the qualifying addition and claimed reward explicit. */

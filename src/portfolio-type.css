@@ -54,6 +54,3 @@
 .study-page .study-facts dd {
     font-weight: 400;
 }
-.visitor-gate .visitor-gate-card h1 { font-weight: 500; }
-.visitor-gate .visitor-gate-card > p { font-weight: 450; }
-.visitor-gate .visitor-gate-card :is(label, button) { font-weight: 400; }
