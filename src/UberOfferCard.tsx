@@ -11,12 +11,9 @@
  * unit inset, the pills are 40 tall and fully rounded, the primary is #F6F6F6
  * against a white secondary with a hairline, and the type is Uber's own.
  *
- * What carries across all four: the container, the headline, the pill pair,
- * the disclaimer and the Ad mark. What varies: a badge on one of them, a body
- * that one of them does without, and the media — which is the real difference
- * between these layouts. It sits inline beside the headline on two, is absent
- * on a third, and runs full bleed across the top of the fourth, which is why
- * that one has no body copy and the tallest card.
+ * The container, headline, pill pair, disclaimer and Ad mark carry across the
+ * offers. Media sits beside the headline for Apple Music and the Mini, and runs
+ * full bleed across the top of the Audible card.
  */
 
 import { useLayoutEffect, useRef, useState } from "react"
@@ -54,20 +51,31 @@ export interface Offer {
     notNow: { x: number; y: number }
 }
 
+export const AUDIBLE_HERO = `${BASE}/media-audible.jpg`
+export const AUDIBLE_STORE_CAPTURE = `${BASE}/audible-store-listing.jpg`
+
+export const AUDIBLE_OFFER: Offer = {
+    id: "audible", label: "Audible", badge: "1 Free Audiobook",
+    media: { kind: "bleed", src: AUDIBLE_HERO, h: 130 },
+    headline: "Breakfast is on the way. Start a story with Audible.",
+    primary: "Open App Store", disclaimer: "Eligibility and Audible terms apply.",
+    claim: { x: 33, y: 672 }, notNow: { x: 161, y: 672 },
+}
+
 export const OFFERS: Offer[] = [
     {
-        id: "spotify",
-        label: "Spotify Premium",
+        id: "apple-music",
+        label: "Apple Music",
         media: {
             kind: "inline",
-            src: `${BASE}/media-spotify.webp`,
+            src: `${BASE}/media-apple-music.png`,
             w: 48,
             h: 48,
         },
         headline: "Your breakfast is on the way. Put on a morning mix.",
-        body: "Your Uber Eats order is on the way, press play on music, podcasts, and more with Spotify.",
-        primary: "Download now",
-        disclaimer: "Spotify Premium subscription required.",
+        body: "Play your favorite songs and discover new playlists with Apple Music.",
+        primary: "Open Apple Music",
+        disclaimer: "Apple Music subscription required.",
         claim: { x: 32, y: 614 },
         notNow: { x: 160, y: 614 },
     },
@@ -79,21 +87,7 @@ export const OFFERS: Offer[] = [
         primary: "Start trial", disclaimer: "Subscription may be required.",
         claim: { x: 32, y: 629 }, notNow: { x: 160, y: 629 },
     },
-    {
-        id: "headspace", label: "Headspace", badge: "1-minute break",
-        media: { kind: "none" },
-        headline: "Take a breath before the first bite.",
-        body: "Settle into your morning with a short guided breathing break from Headspace.",
-        primary: "Start session", disclaimer: "Headspace terms apply.",
-        claim: { x: 32, y: 612 }, notNow: { x: 160, y: 612 },
-    },
-    {
-        id: "starbucks", label: "Starbucks", badge: "Buy 1, get 1",
-        media: { kind: "bleed", src: `${BASE}/media-starbucks-breakfast.jpg`, h: 130 },
-        headline: "Breakfast is on its way. Pick up two coffees at Starbucks.",
-        primary: "Get the app", disclaimer: "At participating stores. Terms apply.",
-        claim: { x: 33, y: 672 }, notNow: { x: 161, y: 672 },
-    },
+    AUDIBLE_OFFER,
 ]
 
 // Static editorial comparison; the animated offer sequence stays unchanged.
@@ -168,7 +162,7 @@ const EASE = "cubic-bezier(0.33, 1, 0.68, 1)"
 /**
  * The height the card takes for what is currently in it.
  *
- * The container is the one thing that carries across all four offers, so it
+ * The container carries across the offers, so it
  * has to move between their heights rather than jump — and a transition needs
  * two lengths, which `auto` is not. So the content is laid out freely, its
  * own height is read back, and that number is what the card is set to: the
@@ -329,7 +323,7 @@ export default function UberOfferCard({ offer, index, px, swapMs, animate, tap, 
                 overflow: "hidden",
                 fontFamily: UBER_TEXT,
                 // Set, not auto, so the one thing that carries across the
-                // four offers can move between their heights.
+                // offers can move between their heights.
                 height: height ?? undefined,
                 transition: animate ? `height ${resizeMs}ms ${EASE}` : "none",
             }}

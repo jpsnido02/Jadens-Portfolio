@@ -1,12 +1,12 @@
 import IPhoneBezel, { FRAME_W, FRAME_H, SCREEN_X, SCREEN_Y, SCREEN_W, SCREEN_H, SCREEN_R } from "./IPhoneFrame"
-import UberOfferCard, { BREAKFAST_OFFER, DINNER_OFFER, OFFERS, UBER_DISPLAY, UBER_TEXT, swapDurations, type SwapPhase } from "./UberOfferCard"
+import UberOfferCard, { AUDIBLE_STORE_CAPTURE, BREAKFAST_OFFER, DINNER_OFFER, OFFERS, UBER_DISPLAY, UBER_TEXT, swapDurations, type SwapPhase } from "./UberOfferCard"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import usePausablePlaybackTimer, { usePausableSubtreeAnimations } from "./usePausablePlaybackTimer"
 import { cycleMs, type LoopReporter } from "./LoopProgress"
 
 /**
- * The Uber Ads hero: the Rokt placement cycling through four offers, then the
- * Starbucks App Store listing.
+ * The Uber Ads hero cycles through the Rokt offers, then opens Audible in the
+ * App Store.
  *
  * The tracking page uses the original map and chrome. The order status and
  * offer cards are live text, so their animations stay sharp at each zoom level.
@@ -165,9 +165,6 @@ const SCRIPT: Step[] = [
     { kind: "hold", ms: 1700 },
     { kind: "tap", on: "notNow", ms: 320 },
     { kind: "advance", ms: PAGE_MS },
-    { kind: "hold", ms: 1700 },
-    { kind: "tap", on: "notNow", ms: 320 },
-    { kind: "advance", ms: PAGE_MS },
     { kind: "hold", ms: 2000 },
     { kind: "tap", on: "claim", ms: 320 },
     // Pull back before switching apps.
@@ -184,9 +181,6 @@ const SCRIPT: Step[] = [
 /** Both presentations start on the same order-tracking page. */
 const GALLERY_SCRIPT: Step[] = [
     ...TRACKING_INTRO,
-    { kind: "hold", ms: 2100 },
-    { kind: "tap", on: "notNow", ms: 320 },
-    { kind: "advance", ms: PAGE_MS },
     { kind: "hold", ms: 2100 },
     { kind: "tap", on: "notNow", ms: 320 },
     { kind: "advance", ms: PAGE_MS },
@@ -379,12 +373,12 @@ export default function UberAdsLoop({
     })
     usePausableSubtreeAnimations(wrapRef, playing, step)
     const dinner = comparisonMeal === "dinner"
-    const comparisonIndex = OFFERS.findIndex(offer => offer.id === "starbucks")
+    const finalOfferIndex = OFFERS.length - 1
     const comparisonState: PhoneState = {
-        ...TRACKING_POSTER, index: comparisonIndex, pagerIndex: 1,
+        ...TRACKING_POSTER, index: finalOfferIndex, pagerIndex: 1,
         zoom: "wide", scrollY: TRACKING_MAP_H, animate: false,
     }
-    const { index, stage, zoom, sheetOpen, scrollY, cut, tap, animate, phase, pagerIndex } = comparisonMeal ? comparisonState : poster ? { ...TRACKING_POSTER, index: 3, pagerIndex: 3, animate: false } : reduced ? TRACKING_POSTER : frame
+    const { index, stage, zoom, sheetOpen, scrollY, cut, tap, animate, phase, pagerIndex } = comparisonMeal ? comparisonState : poster ? { ...TRACKING_POSTER, index: finalOfferIndex, pagerIndex: finalOfferIndex, animate: false } : reduced ? TRACKING_POSTER : frame
     const offer = dinner ? DINNER_OFFER : comparisonMeal ? BREAKFAST_OFFER : OFFERS[index]
     const atHome = stage === "home"
     const storeOpen = stage === "store"
@@ -405,8 +399,8 @@ export default function UberAdsLoop({
             data-loop-black={cut}
             role="img"
             aria-label={
-                reduced ? "Lenwich received your breakfast order and is preparing it. The tracking page offers Spotify Premium to listen to while you wait." : alt ??
-                "Lenwich is preparing a breakfast order. The Uber Eats tracking page scrolls to four offers, ending with a Starbucks App Store listing."
+                reduced ? "Lenwich received your breakfast order and is preparing it. The tracking page offers Apple Music to listen to while you wait." : alt ??
+                "Lenwich is preparing a breakfast order. The Uber Eats tracking page shows offers from Apple Music, NYT Games, and Audible before opening Audible in the App Store."
             }
             style={{
                 ...(fit === "contain"
@@ -499,18 +493,11 @@ export default function UberAdsLoop({
                             {/* The home screen, behind both apps. It is only
                             ever seen through the gap one app leaves on its
                             way out and the next fills on its way in. */}
-                            <img
+                            <div
                                 aria-hidden="true"
-                                src={`${BASE}/homescreen-941.webp`}
-                                alt=""
-                                loading="lazy"
                                 style={{
                                     position: "absolute",
-                                    left: 0,
-                                    top: 0,
-                                    width: px(SCREEN_W),
-                                    height: px(SCREEN_H),
-                                    display: "block",
+                                    inset: 0,
                                     // Pushed back and faded while an app is over
                                     // it, settling to rest when the app leaves.
                                     // Zoomed from the centre, as the icons spread
@@ -527,9 +514,29 @@ export default function UberAdsLoop({
                                           ].join(", ")
                                         : "none",
                                 }}
-                            />
+                            >
+                                <img
+                                    src={`${BASE}/homescreen-941.webp`}
+                                    alt=""
+                                    loading="lazy"
+                                    style={{ display: "block", width: "100%", height: "100%" }}
+                                />
+                                <img
+                                    src={`${BASE}/uber-app-icon.png`}
+                                    alt=""
+                                    style={{
+                                        position: "absolute", left: px(UBER_SLOT.x), top: px(UBER_SLOT.y),
+                                        width: px(ICON), height: px(ICON), borderRadius: px(ICON_R),
+                                    }}
+                                />
+                                <span style={{
+                                    position: "absolute", left: px(UBER_SLOT.x + ICON / 2), top: px(UBER_SLOT.y + ICON + 4),
+                                    transform: "translateX(-50%)", whiteSpace: "nowrap", color: "#fff",
+                                    font: `${px(11)}px/1.2 -apple-system, BlinkMacSystemFont, sans-serif`,
+                                }}>Uber</span>
+                            </div>
 
-                            {/* Uber Eats, which shrinks into its own icon while
+                            {/* The order view shrinks into the Uber icon while
                             the App Store grows out of its — the same thing
                             iOS does when you leave one app for another. */}
                             <div
@@ -676,15 +683,10 @@ export default function UberAdsLoop({
                             </div>
 
                             {!comparisonMeal && <div className="uber-store-listing" aria-hidden="true" data-open={storeOpen} style={{fontSize:px(16), transformOrigin:`${px(STORE_SLOT.x + ICON/2)}px ${px(STORE_SLOT.y + ICON/2)}px`, transition:animate ? undefined : "none"}}>
-                                <img className="uber-store-capture" src={BASE + "/starbucks-store-listing.jpg"} alt=""/>
-                                {/* Match the bottom-aligned capture so the icon follows the listing at every scale. */}
-                                <svg viewBox="0 0 1206 2465" preserveAspectRatio="xMidYMax meet" aria-hidden="true"
-                                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-                                    <rect x="453" y="932" width="241" height="113" fill="#f6f6f6" />
-                                    <svg x="462" y="945" width="106" height="88" viewBox="0 0 24 20">
-                                        <path fill="#007aff" fillRule="evenodd" d="M6 17a5.5 5.5 0 0 1-.6-10.97A7 7 0 0 1 18.9 6.6 5.2 5.2 0 0 1 18.8 17H6Zm5-10v5.14L9.2 10.4l-1.3 1.35L12 15.7l4.1-3.95-1.3-1.35-1.8 1.74V7h-2Z" />
-                                    </svg>
-                                </svg>
+                                <div className="uber-store-page">
+                                    <img className="uber-store-capture" src={AUDIBLE_STORE_CAPTURE} alt=""/>
+                                    <span className="uber-store-time">9:41</span>
+                                </div>
                             </div>}
                             {/* Black stays inside the real phone frame. The
                                 gallery returns to the tracking page under this layer. */}

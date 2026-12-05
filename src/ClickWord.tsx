@@ -25,10 +25,14 @@ export default function ClickWord() {
                 const afterCL = glyphs[2].getBoundingClientRect().left - bounds.left
                 const afterIC = (glyphs[4].getBoundingClientRect().left - bounds.left) / bounds.width * 100
                 const host = word.parentElement!
-                const inkPadding = parseFloat(getComputedStyle(host).fontSize) * .24
+                const typography = getComputedStyle(host)
+                const inkPadding = parseFloat(typography.fontSize) * .24
+                const tracking = parseFloat(typography.letterSpacing) || 0
                 host.style.setProperty("--click-peek", `${(afterCL + inkPadding / 2) / (bounds.width + inkPadding)}`)
                 host.style.setProperty("--click-first-stop", `${afterCL / bounds.width * 100}%`)
                 host.style.setProperty("--click-second-stop", `${afterIC}%`)
+                // Negative tracking can put the c's ink beyond its advance box.
+                host.style.setProperty("--click-c-overhang", `${Math.max(0, -tracking) / bounds.width * 100}%`)
             }
         }
         measure()
