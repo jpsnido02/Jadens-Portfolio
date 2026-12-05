@@ -527,6 +527,9 @@ export default function UberAdsLoop({
                                     style={{
                                         position: "absolute", left: px(UBER_SLOT.x), top: px(UBER_SLOT.y),
                                         width: px(ICON), height: px(ICON), borderRadius: px(ICON_R),
+                                        // Cover the captured icon beneath the transparent artwork and its antialiased edges.
+                                        backgroundColor: "#000",
+                                        boxShadow: `0 0 0 ${px(1)}px #000`,
                                     }}
                                 />
                                 <span style={{
