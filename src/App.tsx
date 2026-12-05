@@ -7,7 +7,8 @@ import CaseStudyPage from "./CaseStudyPage"
 import { GalleryCover } from "./ProjectCover"
 import ProjectRailMark, { railProjectTitle } from "./ProjectRailMark"
 import ClickWord from "./ClickWord"
-import { IntroIcon, SiteIcon, resolveIntroIcon } from "./icons"
+import AboutDialog from "./AboutDialog"
+import { SiteIcon } from "./icons"
 import { useTheme } from "./useTheme"
 import { useVisibleProjectBadges } from "./useVisibleProjectBadges"
 import "./gallery.css"
@@ -149,7 +150,7 @@ export default function App() {
     }, [selected])
     useEffect(() => {
         const key = (event: KeyboardEvent) => {
-            if (event.key === "Escape" && !document.querySelector("dialog[open]")) { if (about) setAbout(false); else if (selected) select(null) }
+            if (event.key === "Escape" && selected && !document.querySelector("dialog[open]")) select(null)
         }
         window.addEventListener("keydown", key)
         return () => window.removeEventListener("keydown", key)
@@ -162,10 +163,10 @@ export default function App() {
     }
     const style = { "--reader-rail": theme === "dark" ? "#202020" : "#f2f2f2", "--gallery-bg": theme === "dark" ? "#111111" : "#ffffff", "--gallery-ink": theme === "dark" ? "#ffffff" : "#171717", "--gallery-muted": theme === "dark" ? "#b5b5b5" : "#707070", "--gallery-line": theme === "dark" ? "#353535" : "#e5e5e5", "--gallery-surface": theme === "dark" ? "#1a1a1a" : "#ffffff" } as CSSProperties
     return <div className={`portfolio ${selected ? "is-reading" : ""} ${hasOpenedProject.current ? "has-opened-project" : ""} ${!motion ? "motion-paused" : ""}`} style={style} data-theme={theme}>
-        <div ref={gallery} className="gallery-scroll" inert={about} aria-label={selected ? "Choose another project" : "Portfolio"}>
+        <div ref={gallery} className="gallery-scroll" aria-label={selected ? "Choose another project" : "Portfolio"}>
             <header className="gallery-header">
                 <a className="wordmark" href="./" aria-label="Jaden Snyder home"><img src="/favicon.svg" alt="" width="42" height="42" /></a>
-                <nav aria-label="Main navigation"><button onClick={() => setAbout(true)}>About</button><a href={intro.links.find(l => l.label === "Resume")?.url} target="_blank" rel="noreferrer">Resume</a><a className="contact-link" href="mailto:jadenpsnyder02@gmail.com"><span>Let’s talk</span><SiteIcon name="external" size={13} /></a></nav>
+                <nav aria-label="Main navigation"><button type="button" aria-haspopup="dialog" onClick={() => setAbout(true)}>About</button><a href={intro.links.find(l => l.label === "Resume")?.url} target="_blank" rel="noreferrer">Resume</a><a className="contact-link" href="mailto:jadenpsnyder02@gmail.com"><span>Let’s talk</span><SiteIcon name="external" size={13} /></a></nav>
             </header>
             <section className="gallery-intro">
                 <p className="intro-greeting"><img src="/avatar.png" alt="" width="42" height="42" /> Hi, I’m Jaden</p>
@@ -195,9 +196,9 @@ export default function App() {
             </div>
             <footer className="gallery-footer"><div className="footer-links">{intro.links.map(link => <a key={link.label} href={link.url} target={link.url.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer">{link.label}</a>)}<button onClick={toggle}>{theme === "dark" ? "Light" : "Dark"} mode <SiteIcon name={theme === "dark" ? "sun" : "moon"} size={13} /></button></div><p>Made with vibe and love · Copyright Jaden Snyder 2026</p></footer>
         </div>
-        {selected && <button ref={closeButton} className="project-close" onClick={() => select(null)} aria-label="Close project and return to all work" inert={about}><SiteIcon name="close" size={21} /></button>}
-        {selected && <div className="reader-controls" inert={about} aria-label="Preview controls"><button onClick={() => setMotion(!motion)} aria-label={motion ? "Pause animations" : "Play animations"} aria-pressed={!motion}><SiteIcon name={motion ? "pause" : "play"} size={14}/></button><button onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}><SiteIcon name={theme === "dark" ? "sun" : "moon"} size={16}/></button></div>}
-        {selected && <section ref={casePanel} className="case-reader" style={{animation:"none",transformOrigin:"center center"}} inert={about} aria-label="Case study">
+        {selected && <button ref={closeButton} className="project-close" onClick={() => select(null)} aria-label="Close project and return to all work"><SiteIcon name="close" size={21} /></button>}
+        {selected && <div className="reader-controls" aria-label="Preview controls"><button onClick={() => setMotion(!motion)} aria-label={motion ? "Pause animations" : "Play animations"} aria-pressed={!motion}><SiteIcon name={motion ? "pause" : "play"} size={14}/></button><button onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}><SiteIcon name={theme === "dark" ? "sun" : "moon"} size={16}/></button></div>}
+        {selected && <section ref={casePanel} className="case-reader" style={{animation:"none",transformOrigin:"center center"}} aria-label="Case study">
             <div className="reader-scroll" ref={reader} onClick={event => {
                 const link = (event.target as HTMLElement).closest("a")
                 const match = link?.getAttribute("href")?.match(/^\.\.\/([^/]+)\/$/)
@@ -209,12 +210,6 @@ export default function App() {
                 </div>
             </div>
         </section>}
-        {about && <div className="about-backdrop" onClick={() => setAbout(false)}><section className="about-card" role="dialog" aria-modal="true" aria-labelledby="about-title" onKeyDown={event => {
-            if (event.key !== "Tab") return
-            const controls = event.currentTarget.querySelectorAll<HTMLElement>("button, a[href]")
-            const first = controls[0], last = controls[controls.length - 1]
-            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
-            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
-        }} onClick={e => e.stopPropagation()}><button autoFocus onClick={() => setAbout(false)} aria-label="Close about"><SiteIcon name="close" size={16} /></button><p className="eyebrow">A LITTLE ABOUT ME</p><h2 id="about-title">Hi, I’m Jaden.</h2><p>I’m a product designer at Rokt working on commerce experiences, design systems, and tools that help teams move from an idea to something real.</p><p>I like getting hands-on: researching, prototyping, coding, testing, and finding the details that make an experience click.</p><div>{intro.links.map(link => <a key={link.label} href={link.url}><IntroIcon size={15} name={resolveIntroIcon(link.label, link.url)} /> {link.label}</a>)}</div></section></div>}
+        {about && <AboutDialog onClose={() => setAbout(false)} />}
     </div>
 }
