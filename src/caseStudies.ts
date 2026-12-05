@@ -12,7 +12,7 @@ export type Block =
     /** One sentence, ≤20 words. The largest type in the body. */
     | { kind: "thesis"; text: string }
     /** What is simplified, redacted or recreated, and why. */
-    | { kind: "confidential"; text: string }
+    | { kind: "confidential"; text: string; contact?: string }
     /** Small label → optional one-line thesis → optional body. */
     | { kind: "section"; label: string; thesis?: string; body?: string; visual?: "macys-offer" | "agent-review" }
     | {
@@ -116,36 +116,9 @@ export const caseStudies: CaseStudy[] = [
         "preview": "Relevant offers during the wait between ordering and delivery.",
         "blocks": [
             {
-                "kind": "section",
-                "label": "Goal",
-                "thesis": "Make the existing offer meaningfully relevant to the moment.",
-                "body": "After checkout, customers repeatedly check their phones to track their order’s arrival. Rokt’s existing offers had stalled, showing only marginal performance gains as advertiser eligibility expanded. Our task was to create an Uber Eats-specific advertisement that matched the customer’s purchase experience."
-            },
-            {
-                "kind": "section",
-                "label": "Approach",
-                "thesis": "Connect the offer to the order.",
-                "body": "Use the vendor, order items, total, and time of day to shape the message. A breakfast order creates a natural moment for an NYT Games free trial while the customer waits. A pizza dinner order surfaces a Disney+ trial to watch while you eat."
-            },
-            {
-                "kind": "evidence",
-                "name": "uber-context",
-                "caption": "Slide between breakfast and dinner to see how the meal and time of day shape the offer."
-            },
-            {
-                "kind": "section",
-                "label": "Design decision",
-                "thesis": "One placement, different kinds of relevance.",
-                "body": "A consistent container holds different partner assets, messages, and actions. The primary action names what happens next, and the secondary action lets the customer continue without accepting."
-            },
-            {
-                "kind": "evidence",
-                "name": "uber-formats"
-            },
-            {
-                "kind": "takeaway",
-                "title": "Reflection",
-                "body": "The contextual message matters as much as the placement. Showing why an offer belongs in this moment makes the interaction easier to understand than adding more visual emphasis."
+                "kind": "confidential",
+                "text": "The details of this project are confidential.",
+                "contact": "Please reach out if you’d like to learn more."
             }
         ],
         "team": "Product designers, AI engineers, and a PM",
