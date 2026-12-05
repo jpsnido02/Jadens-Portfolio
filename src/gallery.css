@@ -167,7 +167,7 @@ html[data-page="home"] #root { overflow:hidden; }
 .reader-content { animation:reader-content .55s both; }
 .reader-hero { margin:28px auto 8px; max-width:960px; width:calc(100% - 80px); height:min(55vw,520px); overflow:hidden; border-radius:16px; position:relative; border:1px solid var(--gallery-line); background:#fff; }
 .reader-content figure>div { max-width:100%; margin-left:0!important; }
-.reader-content main { background:var(--gallery-surface)!important; }
+.reader-content > .study-page { background:var(--gallery-surface); }
 .about-backdrop { position:fixed; inset:0; background:#0007; backdrop-filter:blur(12px); z-index:100; display:grid; place-items:center; padding:22px; }
 .about-card { position:relative; background:var(--gallery-surface); padding:50px; border-radius:24px; max-width:550px; box-shadow:0 20px 100px #0003; animation:reader-content .35s both; }
 .about-card>button { position:absolute; top:15px; right:15px; border:0; width:36px; height:36px; border-radius:50%; background:var(--gallery-bg); }
