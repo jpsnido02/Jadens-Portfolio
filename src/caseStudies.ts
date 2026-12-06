@@ -100,7 +100,6 @@ export interface CaseStudy {
  */
 const img = (n: number) => `../../projects/project-0${n}.jpg`
 
-
 export const caseStudies: CaseStudy[] = [
     {
         "slug": "uber-ads",
@@ -170,33 +169,8 @@ export const caseStudies: CaseStudy[] = [
         "paletteIndex": 0,
         "numbered": false,
         "next": "",
-        "preview": "An agent builds client mockups from a GTM request, with designer review before approval.",
-        "blocks": [
-            {
-                "kind": "section",
-                "label": "Problem",
-                "thesis": "Design requests were slowing down deals.",
-                "body": "When Rokt pitches to a new client, the team needs a variety of advertising mockups for approval. As the network expanded, design output slowed and delayed deals. Could AI enable go-to-market (GTM) teams to create and manage these mockups when a new client enters the pipeline?"
-            },
-            {
-                "kind": "section",
-                "label": "Approach",
-                "thesis": "Let the agent build. Let the designer review.",
-                "body": "The agent uses context from Figma templates and live client pages to build designs requested by GTM. Tickets move through Queue, Building, For review, and Complete. A designer then inspects the output, requests changes, or approves it for the pitch.",
-                "visual": "agent-review"
-            },
-            {
-                "kind": "section",
-                "label": "Result",
-                "thesis": "From month-long waits to designs ready by lunch.",
-                "body": "My agent pipeline enabled GTM to own the design approval process with clients, reducing deal timelines from multiple weeks to as little as a single email confirming the mockups look good."
-            },
-            {
-                "kind": "takeaway",
-                "title": "Reflection",
-                "body": "Autonomy makes the review boundary more important. The system should make the proposed output easy to inspect and leave the final approval unmistakably human."
-            }
-        ],
+        "preview": "A Claude skill helps go-to-market teams create client mockups, and a review hub gives designers a way to check the work.",
+        "blocks": [],
         "team": "Independently owned",
         "skills": "Claude Code, AI workflow design, 0–1 development"
     },

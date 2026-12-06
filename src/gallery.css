@@ -197,7 +197,6 @@ html[data-page="home"] #root { overflow:hidden; }
 .is-reading .tile-caption-line { font-size:9px; padding:0; }
 .is-reading .tile-caption-line>span { display:none; }
 /* Backdrops are chosen from the work rather than applied as a uniform tint. */
-.focus-uber-loop { background:#e2dff0; }
 .focus-macys-bag { background:#f2e1de; }
 .focus-partner-agent,.cover-2 { background:#f1f7fc; }
 .focus-shoppable-config { background:#e9e7e3; }
@@ -630,7 +629,8 @@ html[data-page="home"] #root { overflow:hidden; }
 .gallery-cover-viewport { position:absolute; inset:0; overflow:hidden; }
 .gallery-cover-canvas { position:absolute; top:50%; left:50%; transform:translate(-50%, -50%) scale(0); }
 
-/* Charcoal backing and a dark hover overlay keep the Uber preview legible. */
+/* Match the Uber tile to its scaled canvas at fractional pixel edges. */
+.project-tile[data-project="uber-ads"] .tile-visual,
 .focus-uber-loop { background:#17191e; }
 .tile-visual:has(.focus-uber-loop) { --caption-tone:#17191e; }
 

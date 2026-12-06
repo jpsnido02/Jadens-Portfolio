@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { bySlug } from "./caseStudies"
+import AgentCaseStudy, { agentStudyChapters } from "./AgentCaseStudy"
 import { visibleProjects, projectLabels, nextProjectSlug, projectSlug, isProjectLocked } from "./portfolioCatalog"
 import ProjectCover from "./ProjectCover"
 import ProjectEvidence from "./ProjectEvidence"
@@ -24,12 +25,14 @@ export default function CaseStudyPage({ slug, embedded = false, appearance, play
     useEffect(() => { if (expanded && dialog.current && !dialog.current.open) dialog.current.showModal() }, [expanded])
     useEffect(() => { setExpanded(null); dialog.current?.close() }, [slug])
     const style = {"--study-bg":palette.background,"--study-ink":palette.text,"--study-muted":palette.textMuted,"--study-line":theme === "dark" ? "#383838" : "#e3e3e3","--study-surface":theme === "dark" ? "#1c1c1c" : "#f6f6f5"} as CSSProperties
+    const isDesignAgents = slug === "agent-design-operations"
     const chapters = useMemo(() => {
+        if (isDesignAgents) return agentStudyChapters
         const labels: Record<string,string> = {"Design decision":"Design","The design decision":"Design","Finding a recipe":"Recipes","Reading the map":"Structure","Motion design":"Motion"}
         return [{id:`${slug}-opening`,label:slug === "pantry-notes" ? "Designs" : "Preview"},{id:`${slug}-overview`,label:"Overview"},
             ...(study?.blocks.flatMap((block,index) => block.kind === "section" ? [{id:`${slug}-section-${index}`,label:labels[block.label] ?? block.label.replace(/^The /i, "").split(" ")[0].replace(/^./, letter => letter.toUpperCase())}] : []) ?? []),
             ...(study?.blocks.some(block => block.kind === "takeaway") ? [{id:`${slug}-reflection`,label:"Reflection"}] : [])]
-    }, [slug, study])
+    }, [slug, study, isDesignAgents])
     if (!study || !project) return <main className="study-page" style={style}><a href="../../">Back to all work</a><h1>This project is not currently featured.</h1></main>
     if (isProjectLocked(slug)) return <main className="study-page" style={style}>
         <a href="../../">Back to all work</a>
@@ -52,7 +55,7 @@ export default function CaseStudyPage({ slug, embedded = false, appearance, play
             {isPantry ? <PantryEditorial playing={active}/> : preview}
             <header id={`${slug}-overview`} className="study-masthead"><h1>{study.title}</h1><StudyCredits study={study}/>{!["macys-bag-page", "uber-ads", "agent-design-operations"].includes(slug) && <p className="study-summary">{study.result ?? study.preview}</p>}</header>
             {abstract?.kind === "abstract" && <p className="study-abstract">{abstract.text}</p>}
-            <div className="study-story">{study.blocks.map((block,index) => {
+            {isDesignAgents ? <AgentCaseStudy playing={active}/> : <div className="study-story">{study.blocks.map((block,index) => {
                 if (block.kind === "abstract") return null
                 if (block.kind === "section") return <div key={index}><section id={`${slug}-section-${index}`} className={`study-section${block.visual ? " study-section--visual" : ""}`}><div className="study-section-heading"><h2>{block.thesis ?? block.label}</h2>{block.visual && block.body && <p>{block.body}</p>}</div>{block.visual ? <figure className="study-inline-evidence"><ProjectEvidence name={block.visual}/></figure> : block.body && <p>{block.body}</p>}</section>{isPantry && index === 1 && preview}</div>
                 if (block.kind === "evidence") return <figure className="study-evidence" key={index} aria-label={block.caption}><ProjectEvidence name={block.name} playing={active}/></figure>
@@ -60,7 +63,7 @@ export default function CaseStudyPage({ slug, embedded = false, appearance, play
                 if (block.kind === "confidential") return <p key={index} className="study-disclosure">{block.text}</p>
                 if (block.kind === "figure" && block.src) return <figure className="study-evidence" key={index} aria-label={block.caption}><button className="study-image-button" type="button" onClick={() => setExpanded(block.src!)} aria-label={`Expand ${block.alt ?? "project image"}`}><img src={block.src} alt={block.alt ?? ""} loading="lazy"/></button></figure>
                 return null
-            })}</div>
+            })}</div>}
             {reflection?.kind === "takeaway" && <section id={`${slug}-reflection`} className="study-reflection"><h2>{reflection.title.replace(/^Takeaway:\s*/i, "")}</h2><p>{reflection.body}</p></section>}
             {next && <a className="study-next" href={embedded ? `../${nextSlug}/` : `../${nextSlug}/`}><div><span>Next project</span><strong>{projectLabels[nextSlug] ?? next.title}</strong><p>{next.preview}</p></div><SiteIcon name="next" size={20}/></a>}
         </div>

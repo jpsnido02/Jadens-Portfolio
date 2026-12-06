@@ -75,6 +75,7 @@
 
 /* Reserve space for the case-study title below every opening preview. */
 .study-page .study-hero.reader-hero { height:var(--study-preview-height); aspect-ratio:auto; max-height:var(--study-preview-height); }
+.study-page[data-project="agent-design-operations"] .study-hero.reader-hero { height:auto; aspect-ratio:1476 / 1025; }
 .study-controls { position:absolute; top:16px; right:20px; left:20px; display:flex; justify-content:space-between; align-items:center; }
 .study-controls>div { display:flex; gap:8px; }
 .study-controls a,.study-controls button { display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:50%; color:inherit; background:var(--study-surface); }
