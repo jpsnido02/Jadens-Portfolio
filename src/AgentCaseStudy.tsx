@@ -23,10 +23,9 @@ const overview = [
 function AgentChapter({ name, heading, metric, children }: { name: string; heading: string; metric?: string; children: ReactNode }) {
     const id = `${slug}-${name}`
     return <section className="agent-chapter" id={id} aria-labelledby={`${id}-title`}>
-        <div className={metric ? "agent-accuracy" : undefined}>
-            {metric && <strong>{metric}</strong>}
-            <h2 id={`${id}-title`}>{heading}</h2>
-        </div>
+        <h2 id={`${id}-title`} className={metric ? "agent-accuracy" : undefined}>
+            {metric ? <><strong>{metric}</strong>{" "}<span>{heading}</span></> : heading}
+        </h2>
         {children}
     </section>
 }
@@ -166,7 +165,7 @@ export default function AgentCaseStudy({ playing }: { playing: boolean }) {
             <figure className="agent-story-figure"><GenericClaude/></figure>
         </AgentChapter>
 
-        <AgentChapter name="accuracy" metric="90%" heading="A purpose-built skill brought mockups to human-level design accuracy.">
+        <AgentChapter name="accuracy" metric="90%" heading="human-level design accuracy came from grounding the Claude skill in real partner designs.">
             <p>I turned the request into a Claude skill. AMs start with <code>/mockup</code> and name the advertiser, partner, and placement. The skill uses Figma templates and live partner pages to resolve the design, runs checks, and saves the brief alongside the mock for review. We measured accuracy across evaluated mocks.</p>
             <figure className="agent-story-figure">
                 <div className="agent-compare">

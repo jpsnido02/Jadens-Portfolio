@@ -12,7 +12,8 @@
 .agent-overview h3 { margin-bottom:14px; font-size:clamp(20px,2.35vw,27px); }
 .agent-overview ul { display:grid; gap:8px; padding-left:16px; color:var(--agent-copy); font-size:14px; line-height:1.55; }
 .agent-chapter { margin-top:clamp(52px,8vw,102px); scroll-margin-top:36px; }
-.agent-chapter h2 { margin-bottom:16px; max-width:29ch; font-size:clamp(29px,4vw,46px); }
+.agent-chapter h2 { margin-bottom:16px; font-size:clamp(29px,4vw,46px); }
+.agent-chapter h2:not(.agent-accuracy),.agent-accuracy>span { max-width:29ch; }
 .agent-chapter>p { max-width:72ch; font-size:16px; line-height:1.7; color:var(--agent-copy); text-wrap:pretty; }
 .agent-chapter>p strong { color:var(--study-ink); }
 .agent-case-story .agent-subhead { margin:36px 0 10px; font-size:clamp(19px,2.4vw,25px); font-weight:580; letter-spacing:-.02em; }
@@ -91,9 +92,8 @@
 .agent-compare>div:last-child { background:var(--agent-blue-ground); }
 .agent-compare img { display:block; width:min(100%,230px); height:auto; }
 .agent-compare>div>span { background:#fff; padding:6px 11px; border-radius:20px; font-size:12px; font-weight:550; text-align:center; }
-.agent-accuracy { display:flex; align-items:center; gap:clamp(18px,3.5vw,40px); margin-bottom:16px; }
-.agent-accuracy>strong { flex:none; font-family:"Inter Display","Portfolio Inter",Arial,sans-serif; font-size:clamp(56px,8vw,90px); font-weight:560; line-height:1; letter-spacing:-.04em; }
-.agent-chapter .agent-accuracy h2 { margin:0; text-wrap:wrap; }
+.agent-accuracy { display:flex; align-items:center; gap:clamp(18px,3.5vw,40px); }
+.agent-accuracy>strong { flex:none; font-size:clamp(56px,8vw,90px); font-weight:560; line-height:1; letter-spacing:-.04em; }
 .agent-monitor-frame { position:relative; width:100%; aspect-ratio:1476 / 1083; overflow:hidden; border-radius:16px; background:#eef5fb; }
 .agent-monitor-frame--walkthrough { aspect-ratio:1476 / 1025; }
 .project-cover.agent-walkthrough-cover { container-type:size; display:grid; place-items:center; background:#eef5fb; }
