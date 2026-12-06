@@ -169,8 +169,8 @@ export default function AgentCaseStudy({ playing }: { playing: boolean }) {
             <p>I turned the request into a Claude skill. AMs start with <code>/mockup</code> and name the advertiser, partner, and placement. The skill uses Figma templates and live partner pages to resolve the design, runs checks, and saves the brief alongside the mock for review. We measured accuracy across evaluated mocks.</p>
             <figure className="agent-story-figure">
                 <div className="agent-compare">
-                    <div><span>Before · General Claude</span><img src={agentAsset("instacart-before.png")} alt="Original Claude mock of Instacart+ on Walmart from Figma" width={659} height={1300} loading="lazy"/></div>
-                    <div><span>After · Design Agent</span><img src={agentAsset("instacart-after.png")} alt="Design Agent mock of Instacart+ on Walmart from Figma" width={659} height={1300} loading="lazy"/></div>
+                    <div><span>Before w/claude</span><img src={agentAsset("instacart-before.png")} alt="Original Claude mock of Instacart+ on Walmart from Figma" width={659} height={1300} loading="lazy"/></div>
+                    <div><span>After w/Agent</span><img src={agentAsset("instacart-after.png")} alt="Design Agent mock of Instacart+ on Walmart from Figma" width={659} height={1300} loading="lazy"/></div>
                 </div>
             </figure>
         </AgentChapter>
