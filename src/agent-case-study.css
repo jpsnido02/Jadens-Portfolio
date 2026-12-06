@@ -317,7 +317,6 @@
     .agent-generic { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; }
     .agent-generic-issues { grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); }
     .agent-before-pair,.agent-system-decisions,.agent-system-visuals,.agent-case-story .agent-system-variants { grid-template-columns:1fr; }
-    .agent-chat-alerts { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .agent-system-decisions { gap:12px; }
 }
 @media (max-width:500px) {
@@ -327,7 +326,7 @@
     .agent-accuracy { display:grid; gap:12px; }
 }
 @media (max-width:370px) {
-    .agent-chat-alerts,.agent-generic,.agent-rules { grid-template-columns:1fr; }
+    .agent-generic,.agent-rules { grid-template-columns:1fr; }
 }
 
 @media (prefers-reduced-motion:reduce) {
