@@ -19,6 +19,7 @@
 .study-masthead h1,
 .study-section h2,
 .study-section h3,
+.agent-chapter > h2,
 .study-reflection h2,
 .study-next strong {
     font-family: "Inter Display", "Portfolio Inter", Arial, sans-serif;
@@ -34,6 +35,7 @@
     font-weight: 550;
 }
 .study-page .study-section h2,
+.study-page .agent-chapter > h2,
 .study-page .study-reflection h2,
 .study-page .study-next strong,
 .portfolio .rail-selected-name {

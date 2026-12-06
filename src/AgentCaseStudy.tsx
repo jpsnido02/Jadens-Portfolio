@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react"
-import { AgentRevision, MockMonitor, MockStatusLabel, OfferDevice, agentAsset } from "./AgentMockMonitor"
+import { AgentRevision, MockMonitor, OfferDevice, agentAsset } from "./AgentMockMonitor"
+import AgentSystemBento from "./AgentSystemBento"
 import { SiteIcon } from "./icons"
 
 const slug = "agent-design-operations"
@@ -17,7 +18,7 @@ export const agentStudyChapters = [
 const overview = [
     { label: "Problem", tone: "problem", items: ["Design had a backlog of pitch requests.", "Account managers tried generating mocks in Claude.", "The output missed real partner and advertiser standards."] },
     { label: "Solution", tone: "solution", items: ["A Claude skill helps account managers build mocks.", "The agent uses partner layouts, assets, and checks.", "A dashboard gives Design one place to review exceptions."] },
-    { label: "Result", tone: "result", items: ["Mockups reached 90% human-level design accuracy.", "Account managers could get a first draft in minutes.", "Design could focus on the mocks that needed judgment."] },
+    { label: "Result", tone: "result", items: ["The agent automated 90% of the design process.", "Account managers could get a first draft in minutes.", "Design could focus on the mocks that needed judgment."] },
 ]
 
 function AgentChapter({ name, heading, metric, children }: { name: string; heading: string; metric?: string; children: ReactNode }) {
@@ -84,61 +85,6 @@ function GenericClaude() {
     </div>
 }
 
-const statusContrast = [
-    ["Idea", "4.1", "5.2"], ["Failed check", "3.5", "4.6"], ["Flagged by AM", "2.2", "4.8"],
-    ["Old version", "3.1", "4.9"], ["Waiting on AM", "4.0", "6.5"], ["Building", "2.6", "4.9"], ["Passed", "2.2", "4.9"],
-] as const
-
-function SystemDetails() {
-    return <>
-        <div className="agent-system-decisions">
-            <div><h3>Separate progress from action</h3><p>Building and Waiting on AM identify who owns the next step. Failed check, Flagged by AM, and Old version tell the reviewer why an item might need attention.</p></div>
-            <div><h3>Keep evidence with the decision</h3><p>The original request, device preview, check results, and skill version stay on the selected row’s detail panel.</p></div>
-            <div><h3>Make repeated actions predictable</h3><p>Rows, filters, status labels, and review buttons share the same spacing and interaction rules. The selected row stays distinct from the status it carries.</p></div>
-        </div>
-        <div className="agent-system-visuals">
-            <figure className="agent-contrast">
-                <h3>Readable status, by default</h3>
-                <table>
-                    <thead><tr><th scope="col">Status</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-                    <tbody>{statusContrast.map(([status, before, after]) => <tr key={status}>
-                        <th scope="row"><MockStatusLabel status={status}/></th><td>{before}:1</td><td>{after}:1</td>
-                    </tr>)}</tbody>
-                </table>
-                <figcaption>The labels pair readable text with distinct colors. Ratios shown are from the light palette.</figcaption>
-            </figure>
-            <figure className="agent-tokens">
-                <h3>From color to component</h3>
-                <dl>
-                    <div><dt>Primitive</dt><dd><i className="agent-token-swatch" style={{background: "#ff9500"}}/>orange/500</dd></div>
-                    <div><dt>Semantic token</dt><dd>status/flagged</dd></div>
-                    <div><dt>Text pairing</dt><dd><i className="agent-token-swatch" style={{background: "#c93400"}}/>status/flagged-text</dd></div>
-                    <div><dt>In the queue</dt><dd><MockStatusLabel status="Flagged by AM"/></dd></div>
-                </dl>
-                <div className="agent-token-measurements"><span><b>56px</b> table row</span><span><b>12px</b> row radius</span><span><b>44px</b> target minimum</span></div>
-                <figcaption>The same semantic token ties the label to the treatment across the queue and review panel.</figcaption>
-            </figure>
-        </div>
-        <figure className="agent-system-variants">
-            <div>
-                <h3>Same row, different states</h3>
-                <div className="agent-row-sample"><span>STARZ on Fanatics</span><MockStatusLabel status="Passed"/></div>
-                <div className="agent-row-sample agent-row-sample--selected"><span>Disney+ on Ticketmaster</span><MockStatusLabel status="Idea"/></div>
-                <div className="agent-row-sample"><span>HelloFresh on Eventbrite</span><MockStatusLabel status="Building"/></div>
-            </div>
-            <div>
-                <h3>Make data freshness visible</h3>
-                <ul className="agent-sync-states">
-                    <li><span className="agent-sync">Synced 2 min ago</span><p>The queue reflects the latest saved mocks.</p></li>
-                    <li><span className="agent-sync" data-state="stale">Synced 3 h ago</span><p>Check sync before relying on the list.</p></li>
-                    <li><span className="agent-sync" data-state="offline">Drive disconnected</span><p>The queue can’t see new results.</p></li>
-                </ul>
-            </div>
-            <figcaption>Selection uses its own surface. The status label and sync indicator tell reviewers what they can act on.</figcaption>
-        </figure>
-    </>
-}
-
 function RulesPreview() {
     const versions = [{ name: "0.8.5", ams: 14 }, { name: "0.8.4", ams: 5 }, { name: "0.8.3", ams: 2 }, { name: "0.8.2", ams: 1 }]
     return <div className="agent-rules">
@@ -165,8 +111,8 @@ export default function AgentCaseStudy({ playing }: { playing: boolean }) {
             <figure className="agent-story-figure"><GenericClaude/></figure>
         </AgentChapter>
 
-        <AgentChapter name="accuracy" metric="90%" heading="human-level design accuracy came from grounding the Claude skill in real partner designs.">
-            <p>I turned the request into a Claude skill. AMs start with <code>/mockup</code> and name the advertiser, partner, and placement. The skill uses Figma templates and live partner pages to resolve the design, runs checks, and saves the brief alongside the mock for review. We measured accuracy across evaluated mocks.</p>
+        <AgentChapter name="accuracy" metric="90%" heading="of the design process was automated.">
+            <p>Account managers entered the advertiser, partner, and placement with <code>/mockup</code>. The Claude skill built the mockup using Figma templates and live partner pages, ran checks, and saved the original brief with the result. That gave us mockups we were comfortable sharing directly with clients. Designers stepped in when a placement needed judgment.</p>
             <figure className="agent-story-figure">
                 <div className="agent-compare">
                     <div><span>Before w/Claude</span><img src={agentAsset("instacart-before.png")} alt="Original Claude mock of Instacart+ on Walmart from Figma" width={659} height={1300} loading="lazy"/></div>
@@ -183,7 +129,7 @@ export default function AgentCaseStudy({ playing }: { playing: boolean }) {
 
         <AgentChapter name="system" heading="The dashboard was designed for triage.">
             <p>Reviewers needed to tell progress, exceptions, and ownership apart at a glance. I built those meanings into the queue, then carried them through the status colors, row states, filters, and review controls.</p>
-            <SystemDetails/>
+            <AgentSystemBento/>
         </AgentChapter>
 
         <AgentChapter name="feedback" heading="Give the agent a specific change, then verify the revision.">
