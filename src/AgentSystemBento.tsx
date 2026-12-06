@@ -3,13 +3,13 @@ import { MockStatusLabel, agentAsset } from "./AgentMockMonitor"
 import "./agent-system-bento.css"
 
 const statusSamples = [
-    ["Idea", "#af52de", "4.1:1", "5.2:1"],
-    ["Failed check", "#ff3b30", "3.5:1", "4.6:1"],
-    ["Flagged by AM", "#ff9500", "2.2:1", "4.8:1"],
-    ["Old version", "#ffcc00", "3.1:1", "4.9:1"],
-    ["Waiting on AM", "#007aff", "4.0:1", "6.5:1"],
-    ["Building", "#30b0c7", "2.6:1", "4.9:1"],
-    ["Passed", "#34c759", "2.2:1", "4.9:1"],
+    ["Idea", "#af52de"],
+    ["Failed check", "#ff3b30"],
+    ["Flagged by AM", "#ff9500"],
+    ["Old version", "#ffcc00"],
+    ["Waiting on AM", "#007aff"],
+    ["Building", "#30b0c7"],
+    ["Passed", "#34c759"],
 ] as const
 
 const neutralSamples = [
@@ -42,7 +42,7 @@ function SpecimenIcon({ name }: { name: string }) {
     return <img className="agent-specimen-icon" src={agentAsset(`system/${name}.svg`)} alt="" loading="lazy"/>
 }
 
-function ColorSamples({ colors, neutral = false }: { colors: readonly (readonly [string, string, ...string[]])[]; neutral?: boolean }) {
+function ColorSamples({ colors, neutral = false }: { colors: readonly (readonly [string, string])[]; neutral?: boolean }) {
     return <ul className="agent-color-samples" data-neutral={neutral || undefined} aria-label={neutral ? "Neutral palette" : "Status palette"}>
         {colors.map(([label, hex]) => <li key={label}>
             <i style={{ backgroundColor: hex }} aria-hidden="true"/>
@@ -84,26 +84,6 @@ function GeometrySamples() {
             )}</dl>
         </div>
     </div>
-}
-
-function ContrastSamples() {
-    return <>
-        <div className="agent-contrast-samples">
-            <div><h4>Before</h4>
-                <ul>{statusSamples.map(([label, hex, before]) => <li key={label}>
-                    <span className="agent-raw-status"><i style={{ backgroundColor: hex }} aria-hidden="true"/>{label}</span>
-                    <span className="agent-contrast-ratio">{before}</span>
-                </li>)}</ul>
-            </div>
-            <div><h4>After</h4>
-                <ul>{statusSamples.map(([label, , , after]) => <li key={label}>
-                    <MockStatusLabel status={label}/>
-                    <span className="agent-contrast-ratio" data-passes><SpecimenIcon name="contrast-check"/>{after}</span>
-                </li>)}</ul>
-            </div>
-        </div>
-        <p className="agent-bento-caption">Tinted pills use darker text. Ratios shown are for the light palette.</p>
-    </>
 }
 
 function FilterChevron({ active = false }: { active?: boolean }) {
@@ -212,7 +192,8 @@ export default function AgentSystemBento() {
             <h3>Spacing, corners, heights</h3><GeometrySamples/>
         </section>
         <section className="agent-system-tile" data-panel="contrast">
-            <h3>Readable status, by default</h3><ContrastSamples/>
+            <h3>Readable status, by default</h3>
+            <ul className="agent-readable-statuses">{statusSamples.map(([label]) => <li key={label}><MockStatusLabel status={label}/></li>)}</ul>
         </section>
         <section className="agent-system-tile" data-panel="targets">
             <h3>Small controls, full-size targets</h3><TouchTargets/>

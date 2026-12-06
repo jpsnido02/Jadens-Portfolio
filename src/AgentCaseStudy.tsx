@@ -39,7 +39,7 @@ function ChatBefore() {
                 <small>Thu 4:52 PM</small>
                 <p>I need a full product lookbook for a prospective client by EOD. Can you do that?</p>
                 <small>Thu 4:58 PM</small>
-                <p className="agent-chat-reply">Yes!</p>
+                <p className="agent-chat-reply">Yes! 😅</p>
             </div>
             <div className="agent-chat-composer">Message Sam Taylor</div>
         </div>
