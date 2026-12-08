@@ -152,6 +152,7 @@
     padding:clamp(18px,3vw,32px); border-radius:16px;
     color:var(--study-ink); background:var(--study-surface);
 }
+.study-page[data-appearance="light"] .agent-accuracy { --agent-result-accent:#43e28a; }
 .agent-accuracy h2 {
     font-size:clamp(1.25rem,2.4vw,1.75rem); font-weight:620; line-height:1.2; letter-spacing:-.022em;
     text-align:center; text-wrap:balance;
