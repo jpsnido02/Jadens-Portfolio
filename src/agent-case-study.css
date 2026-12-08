@@ -142,10 +142,15 @@
     initial-value:0deg;
 }
 .agent-accuracy {
+    --study-surface:#1c1c1c;
+    --study-ink:#f2f3f5;
+    --study-line:#383838;
+    --agent-copy:#c4c7cf;
+    --agent-result-accent:#7ee2a8;
     --agent-automation-track:color-mix(in srgb,var(--study-ink) 44%,var(--study-surface));
     display:grid; justify-items:center; gap:clamp(16px,2.4vw,26px);
     padding:clamp(18px,3vw,32px); border-radius:16px;
-    background:var(--study-surface);
+    color:var(--study-ink); background:var(--study-surface);
 }
 .agent-accuracy h2 {
     font-size:clamp(1.25rem,2.4vw,1.75rem); font-weight:620; line-height:1.2; letter-spacing:-.022em;
