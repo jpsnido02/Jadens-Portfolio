@@ -25,6 +25,12 @@
 }
 .agent-system-tile:is([data-panel="tokens"],[data-panel="contrast"]) { grid-column: span 7; }
 .agent-system-tile:is([data-panel="icons"],[data-panel="targets"]) { grid-column: span 5; }
+@container agent-system (width > 920px) {
+    .agent-system-tile[data-panel="icons"] { --study-reveal-delay:80ms; }
+}
+@container agent-system (width > 790px) {
+    .agent-system-tile[data-panel="targets"] { --study-reveal-delay:80ms; }
+}
 .agent-case-story .agent-system-tile>h3 { margin-bottom: 18px; }
 .agent-system-bento h4 { margin: 0 0 10px; font-size: .875rem; font-weight: 600; line-height: 1.35; }
 .agent-system-bento h4>span { display: block; margin-top: 2px; color: var(--agent-copy); font-size: .75rem; font-weight: 400; }

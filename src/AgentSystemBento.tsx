@@ -43,8 +43,8 @@ function SpecimenIcon({ name }: { name: string }) {
 }
 
 function ColorSamples({ colors, neutral = false }: { colors: readonly (readonly [string, string])[]; neutral?: boolean }) {
-    return <ul className="agent-color-samples" data-neutral={neutral || undefined} aria-label={neutral ? "Neutral palette" : "Status palette"}>
-        {colors.map(([label, hex]) => <li key={label}>
+    return <ul className="agent-color-samples" data-neutral={neutral || undefined} data-study-stagger aria-label={neutral ? "Neutral palette" : "Status palette"}>
+        {colors.map(([label, hex]) => <li key={label} data-study-reveal="sample">
             <i style={{ backgroundColor: hex }} aria-hidden="true"/>
             <strong>{label}</strong><code>{hex}</code>
         </li>)}
@@ -64,20 +64,20 @@ function TokenSamples() {
 }
 
 function GeometrySamples() {
-    return <div className="agent-geometry-samples">
-        <div>
+    return <div className="agent-geometry-samples" data-study-stagger>
+        <div data-study-reveal="card">
             <h4>Spacing</h4>
             <dl className="agent-space-samples">{[4, 8, 12, 16, 24, 40].map(size => <div key={size}>
                 <dt><code>space/{size}</code></dt><dd>{size}px<i style={{ inlineSize: size * 2.2 }} aria-hidden="true"/></dd>
             </div>)}</dl>
         </div>
-        <div>
+        <div data-study-reveal="card">
             <h4>Corners</h4>
             <ul className="agent-corner-samples">{[["thumb", 6], ["control", 10], ["row", 12], ["panel", 20], ["pill", "full"]].map(([label, radius]) =>
                 <li key={label}><i style={{ borderRadius: radius === "full" ? "50%" : radius }} aria-hidden="true"/>{label} {radius}</li>
             )}</ul>
         </div>
-        <div>
+        <div data-study-reveal="card">
             <h4>Heights</h4>
             <dl className="agent-height-samples">{[[28, "segment"], [30, "filter"], [34, "nav · search"], [38, "button"], [56, "table row"]].map(([size, label]) =>
                 <div key={label}><dt>{size} · {label}</dt><dd aria-hidden="true" style={{ blockSize: Number(size) * .62 }}/></div>
@@ -105,12 +105,12 @@ function TouchTargets() {
 }
 
 function ComponentSpecimens() {
-    return <div className="agent-component-bento">
-        <div className="agent-component-sample" data-specimen="status">
+    return <div className="agent-component-bento" data-study-stagger>
+        <div className="agent-component-sample" data-study-reveal="card" data-specimen="status">
             <h4>Status label</h4>
             <div className="agent-demo-line">{statusSamples.map(([label]) => <MockStatusLabel key={label} status={label}/>)}</div>
         </div>
-        <div className="agent-component-sample" data-specimen="filter">
+        <div className="agent-component-sample" data-study-reveal="card" data-specimen="filter">
             <h4>Filter</h4>
             <div className="agent-demo-line">
                 <span className="agent-demo-control" data-plain>All types <FilterChevron/></span>
@@ -127,7 +127,7 @@ function ComponentSpecimens() {
                 </div></div>
             </div>
         </div>
-        <div className="agent-component-sample" data-specimen="rows">
+        <div className="agent-component-sample" data-study-reveal="card" data-specimen="rows">
             <h4>Table row <span>Rest, hover, selected, checked, loading</span></h4>
             <ul className="agent-demo-rows">{rowSamples.map(([name, status, owner, file, state]) => <li data-state={state} key={state}>
                 <span>{state === "checked" && <SpecimenIcon name="row-check"/>}</span>
@@ -137,7 +137,7 @@ function ComponentSpecimens() {
                 <li aria-label="Loading row" data-state="loading"><span/><i/><i/><i/><i/></li>
             </ul>
         </div>
-        <div className="agent-component-sample" data-specimen="buttons">
+        <div className="agent-component-sample" data-study-reveal="card" data-specimen="buttons">
             <h4>Buttons</h4>
             <div className="agent-demo-actions">
                 <span className="agent-demo-action"><SpecimenIcon name="approve"/>Approve for client</span>
@@ -147,7 +147,7 @@ function ComponentSpecimens() {
                 <span className="agent-demo-action"><i className="agent-approval-spinner" aria-hidden="true"/>Approving</span>
             </div>
         </div>
-        <div className="agent-component-sample" data-specimen="thumbs">
+        <div className="agent-component-sample" data-study-reveal="card" data-specimen="thumbs">
             <h4>Mock thumbnail <span>Phone, laptop, waiting, building, failed to load</span></h4>
             <ul className="agent-demo-thumbnails">
                 <li><img src={agentAsset(disneyThumb)} alt="Phone mock" width="365" height="720" loading="lazy"/></li>
@@ -157,7 +157,7 @@ function ComponentSpecimens() {
                 <li aria-label="Failed to load" data-state="failed"><SpecimenIcon name="failed"/></li>
             </ul>
         </div>
-        <div className="agent-component-sample" data-specimen="feedback">
+        <div className="agent-component-sample" data-study-reveal="card" data-specimen="feedback">
             <h4>Sync, toast, progress</h4>
             <div className="agent-demo-feedback">
                 <div className="agent-demo-line"><span className="agent-sync">Synced 2 min ago</span>
@@ -173,13 +173,13 @@ function ComponentSpecimens() {
 export default function AgentSystemBento() {
     return <div className="agent-system-bento">
         <section className="agent-system-tile" data-panel="palette">
-            <h3>Colors that defined the stages of the agent’s progress</h3>
+            <h3 data-study-reveal="text">Colors that defined the stages of the agent’s progress</h3>
             <div className="agent-palette-samples"><ColorSamples colors={statusSamples}/><ColorSamples colors={neutralSamples} neutral/></div>
         </section>
-        <section className="agent-system-tile" data-panel="tokens">
+        <section className="agent-system-tile" data-study-reveal="card" data-panel="tokens">
             <h3>Raw value to component</h3><TokenSamples/>
         </section>
-        <section className="agent-system-tile" data-panel="icons">
+        <section className="agent-system-tile" data-study-reveal="card" data-panel="icons">
             <h3>Icons, one stroke</h3>
             <div className="agent-icon-specimens">
                 <figure><div className="agent-icon-matrix" aria-hidden="true">{iconSamples.map(name => <SpecimenIcon key={name} name={name}/>)}</div>
@@ -189,17 +189,17 @@ export default function AgentSystemBento() {
             </div>
         </section>
         <section className="agent-system-tile" data-panel="geometry">
-            <h3>Spacing, corners, heights</h3><GeometrySamples/>
+            <h3 data-study-reveal="text">Spacing, corners, heights</h3><GeometrySamples/>
         </section>
-        <section className="agent-system-tile" data-panel="contrast">
+        <section className="agent-system-tile" data-study-reveal="card" data-panel="contrast">
             <h3>Readable status, by default</h3>
             <ul className="agent-readable-statuses">{statusSamples.map(([label]) => <li key={label}><MockStatusLabel status={label}/></li>)}</ul>
         </section>
-        <section className="agent-system-tile" data-panel="targets">
+        <section className="agent-system-tile" data-study-reveal="card" data-panel="targets">
             <h3>Small controls, full-size targets</h3><TouchTargets/>
         </section>
         <section className="agent-system-tile" data-panel="components">
-            <h3>Components, every state</h3><ComponentSpecimens/>
+            <h3 data-study-reveal="text">Components, every state</h3><ComponentSpecimens/>
         </section>
     </div>
 }

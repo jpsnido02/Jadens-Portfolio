@@ -124,6 +124,7 @@ const clickDuration = pointerTravel + pressDuration + 100
 const promotionDuration = beatDuration("firstFocus")
 const previewDuration = 5200
 
+const originalRequest = "Make me a Hero Text mock of a Disney+ offer on Ticketmaster’s order confirmation page for a pitch tomorrow."
 const feedback = "Ticketmaster doesn’t run Hero Text yet. Rebuild this as Text using the Disney+ logo, then let Sam know."
 const agentReply = "I rebuilt the mock in Text with the Disney+ logo. It passed its checks, and I let Sam know in Chat."
 
@@ -145,44 +146,46 @@ function revealText(schedule: ReturnType<typeof typingSchedule>, elapsed: number
 const requestTyping = typingSchedule(feedback, 56)
 const replyTyping = typingSchedule(agentReply, 43)
 const beats = [
-    { phase: "entrance", duration: 1350, label: "Load the mock queue" },
-    { phase: "queue", duration: promotionDuration + beatDuration("focusHold"), label: "Disney+ is building" },
-    { phase: "promote", duration: promotionDuration + 80, label: "Disney+ moves to the top of the queue" },
-    { phase: "idea", duration: 750, label: "The Disney+ mock is ready to review" },
-    { phase: "select", duration: clickDuration, label: "Open Disney+ on Ticketmaster" },
-    { phase: "drawer-open", duration: beatDuration("buildingLanding") + beatDuration("focusHold"), label: "Open the approval drawer" },
-    { phase: "inspect", duration: beatDuration("readingHold") / 2, label: "Inspect the submitted mock" },
-    { phase: "checks-press", duration: pointerTravel + pressDuration, label: "Open the checks" },
-    { phase: "checks", duration: beatDuration("readingHold") / 2, label: "Check which format Ticketmaster supports" },
-    { phase: "compose-focus", duration: beatDuration("firstFocus"), label: "Focus the revision composer" },
-    { phase: "compose", duration: requestTyping.duration + 500, label: "Ask the agent to use the Text format" },
-    { phase: "send", duration: clickDuration, label: "Send the change request" },
-    { phase: "working", duration: beatDuration("build"), label: "The agent is thinking" },
-    { phase: "reply", duration: replyTyping.duration, label: "The agent is replying" },
-    { phase: "revised", duration: 2600, label: "Read the agent’s reply" },
-    { phase: "expand-focus", duration: beatDuration("firstFocus"), label: "Find the revised mock" },
-    { phase: "expand", duration: clickDuration, label: "Open the revised preview" },
-    { phase: "preview-wide", duration: beatDuration("pullback"), label: "Open the revised preview" },
-    { phase: "preview-enter", duration: beatDuration("modalEnter"), label: "Verify the logo-only revision" },
-    { phase: "preview", duration: previewDuration - beatDuration("modalEnter"), label: "Verify the logo-only revision" },
-    { phase: "preview-close", duration: beatDuration("modalExit"), label: "Close the revised preview" },
-    { phase: "ready-to-approve", duration: 1000, label: "Ready to approve the revised mock" },
-    { phase: "approve", duration: clickDuration, label: "Approve the revised mock" },
-    { phase: "approved", duration: 2600, label: "Approved · Sam receives the revised mock" },
-    { phase: "complete", duration: 0, label: "Approved · Sam receives the revised mock" },
+    { phase: "entrance", duration: 1350 },
+    { phase: "queue", duration: promotionDuration + beatDuration("focusHold") },
+    { phase: "promote", duration: promotionDuration + 80 },
+    { phase: "idea", duration: 750 },
+    { phase: "select", duration: clickDuration },
+    { phase: "drawer-open", duration: beatDuration("buildingLanding") + beatDuration("focusHold") },
+    { phase: "inspect", duration: beatDuration("readingHold") / 2 },
+    { phase: "request-press", duration: pointerTravel + pressDuration },
+    { phase: "request", duration: beatDuration("readingHold") * .75 },
+    { phase: "compose-focus", duration: beatDuration("firstFocus") },
+    { phase: "compose", duration: requestTyping.duration + 500 },
+    { phase: "send", duration: clickDuration },
+    { phase: "working", duration: beatDuration("build") },
+    { phase: "reply", duration: replyTyping.duration },
+    { phase: "revised", duration: 2600 },
+    { phase: "expand-focus", duration: beatDuration("firstFocus") },
+    { phase: "expand", duration: clickDuration },
+    { phase: "preview-wide", duration: beatDuration("pullback") },
+    { phase: "preview-enter", duration: beatDuration("modalEnter") },
+    { phase: "preview", duration: previewDuration - beatDuration("modalEnter") },
+    { phase: "preview-close", duration: beatDuration("modalExit") },
+    { phase: "ready-to-approve", duration: 1000 },
+    { phase: "approve", duration: clickDuration },
+    { phase: "approved", duration: 2600 },
+    { phase: "complete", duration: 0 },
 ] as const
 const timeline = beats.map((beat, index) => ({
     ...beat, start: beats.slice(0, index).reduce((time, item) => time + item.duration, 0),
 }))
+const revisionReady = timeline.find(beat => beat.phase === "revised")!.start
+const previewPullback = timeline.find(beat => beat.phase === "preview-wide")!.start
 const lastBeat = timeline[timeline.length - 1]
 const loopDuration = lastBeat.start + 1200
 type ReviewPhase = typeof beats[number]["phase"]
-type ReviewFrame = { phase: ReviewPhase; draft: string; reply: string }
+type ReviewFrame = { phase: ReviewPhase; draft: string; reply: string; revised: boolean; showApproval: boolean }
 
 const focusTargets: Partial<Record<ReviewPhase, string>> = {
     inspect: ".agent-monitor-preview",
-    "checks-press": ".agent-inspector-heading",
-    checks: ".agent-inspector-heading",
+    "request-press": ".agent-request-inspector .agent-inspector-heading",
+    request: ".agent-request-inspector .agent-inspector-heading",
     "compose-focus": ".agent-revision-thread h4",
     compose: ".agent-revision-thread h4",
     send: ".agent-revision-thread h4",
@@ -202,6 +205,7 @@ const boardMotion = {
     "--board-press": `${pressDuration}ms`,
     "--board-contact": `${beatDuration("reviewPress")}ms`,
     "--board-travel": `${pointerTravel}ms`,
+    "--board-pullback": `${beatDuration("pullback")}ms`,
     "--board-carry": `cubic-bezier(${MOTION_CURVES.carry.join(",")})`,
     "--board-move": `cubic-bezier(${MOTION_CURVES.move.join(",")})`,
     "--board-promotion": `${promotionDuration}ms`,
@@ -247,8 +251,8 @@ export function MockMonitor({ walkthrough, paused = false, reduced = false }: { 
     const open = !building && phase !== "idea" && phase !== "select"
     const queue = startingQueue ? rowsWhileBuilding : rows
     const approved = phase === "approved" || phase === "complete"
-    const compactThread = phase === "preview" || phase === "preview-close" || phase === "ready-to-approve" || phase === "approve" || approved
-    const revised = compactThread || phase === "revised" || phase === "expand-focus" || phase === "expand" || phase === "preview-wide" || phase === "preview-enter"
+    const revised = walkthrough?.revised ?? false
+    const requestOpen = phase === "request"
 
     useLayoutEffect(() => {
         const holder = frame.current
@@ -353,8 +357,8 @@ export function MockMonitor({ walkthrough, paused = false, reduced = false }: { 
                                     })}
                                 </ul>
                             </div>
-                            <aside className="agent-monitor-detail" aria-label="Selected mock details" data-open={open}>
-                                {open && <>
+                            <aside className="agent-monitor-detail" aria-label="Selected mock details" data-open={open} data-show-approval={walkthrough?.showApproval || undefined}>
+                                {open && <div className="agent-monitor-detail-content">
                                     <header><div><small>Ticketmaster · 0412</small><h3>{disneyMock.name}</h3></div><BoardIcon name="icon10"/></header>
                                     <p>I need mocks of the latest Disney+ offer on Ticketmaster.</p>
                                     <div className="agent-monitor-preview" {...pressCue(phase === "expand")}>
@@ -362,20 +366,22 @@ export function MockMonitor({ walkthrough, paused = false, reduced = false }: { 
                                         {revised && <div className="agent-board-preview-revision"><DisneyMock revised/></div>}
                                     </div>
                                     <div className="agent-inspector">
-                                        <div className="agent-inspector-heading" {...pressCue(phase === "checks-press")}><strong>Checks</strong><span>18/18 before · 24/24 after · 3 notes</span><BoardIcon name="icon11"/></div>
-                                        {phase === "checks" && <p className="agent-check-note"><b>Idea · format needs review</b><br/>Ticketmaster doesn’t run Hero Text live. Text is supported on the confirmation surface.</p>}
+                                        <div className="agent-inspector-heading"><strong>Checks</strong><span>18/18 before · 24/24 after · 3 notes</span><BoardIcon name="icon11"/></div>
                                     </div>
-                                    <div className="agent-inspector"><div className="agent-inspector-heading"><strong>Request</strong><span>Sam Taylor · Ads preview</span><BoardIcon name="icon11"/></div></div>
-                                    <RevisionThread phase={phase} draft={walkthrough?.draft ?? ""} reply={walkthrough?.reply ?? ""} showReply={revised && !compactThread}/>
+                                    <div className="agent-inspector agent-request-inspector" data-expanded={requestOpen || undefined}>
+                                        <div className="agent-inspector-heading" {...pressCue(phase === "request-press")}><strong>Request</strong><span>Sam Taylor · Ads preview</span><BoardIcon name="icon11"/></div>
+                                        {requestOpen && <p className="agent-request-note">{originalRequest}</p>}
+                                    </div>
+                                    <RevisionThread phase={phase} draft={walkthrough?.draft ?? ""} reply={walkthrough?.reply ?? ""} showReply={revised}/>
                                     <span className="agent-board-approve" data-approved={approved || undefined} {...pressCue(phase === "approve")}>
                                         {approved ? <><SiteIcon name="check" size={13}/>Approved for client</> : "Approve for client"}
                                     </span>
                                     <div className="agent-detail-links">{detailLinks.map(([label, icon]) => <span key={label}><BoardIcon name={icon}/>{label}</span>)}</div>
-                                </>}
+                                </div>}
                             </aside>
                         </div>
                         {walkthrough && <span className="agent-board-cursor" ref={cursor} aria-hidden="true"
-                            data-visible={["select", "checks-press", "compose-focus", "send", "expand", "approve"].some(item => item === phase)}>
+                            data-visible={["select", "request-press", "compose-focus", "send", "expand", "approve"].some(item => item === phase)}>
                             <i key={phase}/>
                         </span>}
                     </div>
@@ -421,13 +427,9 @@ export function AgentRevision({ playing, cover = false }: { playing: boolean; co
     const elapsed = useRef(0)
     const [time, setTime] = useState(0)
     const [visible, setVisible] = useState(false)
-    const [paused, setPaused] = useState(false)
     const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    const [manual, setManual] = useState(false)
-    const reducedPoster = reduced && !manual
-    const complete = reducedPoster || time >= lastBeat.start
-    const suspended = !playing || paused || !visible
-    const running = !suspended && !reducedPoster && (cover || !complete)
+    const suspended = !playing || !visible
+    const running = !suspended && !reduced && (cover || time < lastBeat.start)
 
     useEffect(() => {
         const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -453,30 +455,15 @@ export function AgentRevision({ playing, cover = false }: { playing: boolean; co
         return () => window.clearInterval(timer)
     }, [running, cover])
 
-    const beat = reducedPoster ? lastBeat : (timeline.find(item => time < item.start + item.duration) ?? lastBeat)
+    const beat = reduced ? lastBeat : (timeline.find(item => time < item.start + item.duration) ?? lastBeat)
     const beatElapsed = time - beat.start
     const draft = beat.phase === "compose" ? revealText(requestTyping, beatElapsed) : beat.phase === "send" ? feedback : ""
     const reply = beat.phase === "reply" ? revealText(replyTyping, beatElapsed) : ""
-    const toggle = () => {
-        if (complete) {
-            elapsed.current = 0
-            setTime(0)
-            setManual(true)
-            setPaused(false)
-        } else {
-            setPaused(!paused)
-        }
-    }
-
-    return <div className="agent-walkthrough" data-paused={suspended} data-review-phase={beat.phase}>
+    const frame = { phase: beat.phase, draft, reply, revised: beat.start >= revisionReady, showApproval: beat.start >= previewPullback }
+    return <div className="agent-walkthrough" data-paused={suspended} data-review-phase={beat.phase}
+        role="img" aria-label="A designer reads Sam’s request for a Disney+ mock in Hero Text, asks the agent to switch to Ticketmaster’s supported format, then verifies and approves the logo-only revision.">
         <div className="agent-walkthrough-viewport" inert aria-hidden="true" ref={viewport}>
-            <MockMonitor walkthrough={{ phase: beat.phase, draft, reply }} paused={suspended} reduced={reduced}/>
+            <MockMonitor walkthrough={frame} paused={suspended} reduced={reduced}/>
         </div>
-        {!cover && <div className="agent-playback">
-            <span aria-live="polite">{beat.label}</span>
-            <button type="button" onClick={toggle} disabled={!playing}>
-                {complete ? "Replay walkthrough" : paused ? "Play walkthrough" : "Pause walkthrough"}
-            </button>
-        </div>}
     </div>
 }
