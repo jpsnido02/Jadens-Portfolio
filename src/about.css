@@ -85,14 +85,10 @@
 .about-tools { grid-area:tools; }
 .about-tools-rows { display:grid; gap:8px; margin-top:12px; }
 .about-tool-row { overflow:hidden; mask-image:linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-.about-tool-strip { display:flex; width:200%; animation:about-tools-slide 2.4s cubic-bezier(.23,1,.32,1) .6s both; }
-.about-tool-row:nth-child(2) .about-tool-strip {
-    animation-name:about-tools-slide-back;
-    animation-delay:.8s;
-}
-/* One tool tile is one sixth of the strip, including its trailing gap. */
-@keyframes about-tools-slide { from { transform:translateX(0); } to { transform:translateX(-16.6667%); } }
-@keyframes about-tools-slide-back { from { transform:translateX(-16.6667%); } to { transform:translateX(0); } }
+.about-tool-strip { display:flex; width:200%; animation:about-tools-slide 12s linear infinite; }
+.about-tool-row:nth-child(2) .about-tool-strip { animation-direction:reverse; }
+/* The second list repeats the first for a seamless reset. */
+@keyframes about-tools-slide { to { transform:translateX(-50%); } }
 .about-tool-strip ul {
     flex:0 0 50%;
     min-width:0;
