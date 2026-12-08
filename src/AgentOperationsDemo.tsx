@@ -15,7 +15,7 @@ const TASKS:Task[]=[
  {id:"DS-104",account:"OpenTable",title:"Build reservation confirmation offers",stage:"Queue",made:0,total:18,owner:"Maya Chen",due:"Nov 18"},
  {id:"DS-100",account:"eBay",title:"Create order confirmation variants",stage:"Queue",made:0,total:24,owner:"Alex Rivera",due:"Nov 19"},
 
- {id:"DS-106",account:"Best Buy",title:"Refine protection plan placement",stage:"Building",made:8,total:18,owner:"Nina Patel",due:"Today"},
+ {id:"DS-106",account:"Best Buy",title:"Refine protection plan placement",stage:"Building",made:8,total:18,owner:"Priya Shah",due:"Today"},
 
 
 

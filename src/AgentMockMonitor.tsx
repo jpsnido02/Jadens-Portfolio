@@ -15,14 +15,14 @@ type MockRow = { name: string; am: string; v: string; status: MockStatus; thumb?
 
 const rows: MockRow[] = [
     { name: "Disney+ on Ticketmaster", am: "Sam Taylor", v: "0.8.5", status: "Idea" },
-    { name: "Capital One Shopping on eBay", am: "Nina Patel", v: "0.8.3", status: "Failed check", thumb: "ebay-thumb.png" },
-    { name: "Fabletics on Ticketmaster", am: "Sheryl Ding", v: "0.8.4", status: "Flagged by AM", thumb: "fabletics-thumb.png" },
+    { name: "Capital One Shopping on eBay", am: "Priya Shah", v: "0.8.3", status: "Failed check", thumb: "ebay-thumb.png" },
+    { name: "Fabletics on Ticketmaster", am: "Mia Lin", v: "0.8.4", status: "Flagged by AM", thumb: "fabletics-thumb.png" },
     { name: "Disney+ on Hilton", am: "Thomas Bugas-McWeeney", v: "0.8.2", status: "Old version", thumb: "hilton-thumb.png" },
     { name: "Target Circle 360 on Target", am: "Maya Chen", v: "0.8.5", status: "Waiting on AM" },
     { name: "HelloFresh on Eventbrite", am: "Owen Brooks", v: "0.8.5", status: "Building" },
     { name: "STARZ on Fanatics", am: "Elena Park", v: "0.8.5", status: "Passed", thumb: "fanatics-thumb.png" },
-    { name: "Pinterest on Best Buy", am: "Nina Patel", v: "0.8.5", status: "Passed", thumb: "bestbuy-thumb.png" },
-    { name: "Free shipping on Depop", am: "Sydney Gee", v: "0.8.5", status: "Passed", thumb: "depop-thumb.png" },
+    { name: "Pinterest on Best Buy", am: "Priya Shah", v: "0.8.5", status: "Passed", thumb: "bestbuy-thumb.png" },
+    { name: "Free shipping on Depop", am: "Avery Reed", v: "0.8.5", status: "Passed", thumb: "depop-thumb.png" },
     { name: "Branded layout on Macy’s", am: "Paul Cohen", v: "0.8.5", status: "Passed", thumb: "macys-thumb.png" },
     { name: "St. Jude on Cinemark", am: "Maya Chen", v: "0.8.5", status: "Passed", thumb: "cinemark-thumb.png" },
 ]

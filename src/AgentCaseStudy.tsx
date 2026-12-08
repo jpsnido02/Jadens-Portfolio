@@ -61,10 +61,10 @@ function ChatBefore() {
         </div>
         <div className="agent-chat-alerts" data-study-reveal="card">
             {[
-                ["Nina Patel", "Macy’s holiday page mocks for Monday?"],
+                ["Priya Shah", "Macy’s holiday page mocks for Monday?"],
                 ["Ads AMs", "12 new messages"],
-                ["Sheryl Ding", "Can you add images to the Ticketmaster ones?"],
-                ["Sydney Gee", "Grubhub × Capital One, desktop and mobile please"],
+                ["Mia Lin", "Can you add images to the Ticketmaster ones?"],
+                ["Avery Reed", "Grubhub × Capital One, desktop and mobile please"],
             ].map(([name, message]) => <div className="agent-chat-alert" key={name}>
                 <img src={agentAsset("chat-mark.png")} alt="" width={20} height={20}/>
                 <div><strong>{name}</strong><p>{message}</p></div>

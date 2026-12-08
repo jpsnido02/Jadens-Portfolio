@@ -41,6 +41,7 @@ export default function CaseStudyPage({ slug, embedded = false, appearance, play
         <a href="../../">Back to all work</a>
         <header className="study-masthead">
             <h1>{study.title}</h1>
+            {project.tags?.map(tag => <span className="study-tag" key={tag}>{tag}</span>)}
             <p className="study-summary"><SiteIcon name="lock" size={14} /> This case study is unavailable.</p>
         </header>
     </main>

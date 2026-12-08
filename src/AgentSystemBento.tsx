@@ -33,9 +33,9 @@ const iconSamples = [
 const disneyThumb = "board/disney-ticketmaster-hero.png"
 const rowSamples = [
     ["STARZ on Fanatics", "Passed", "Elena Park", "fanatics-thumb.png", "rest"],
-    ["Fabletics on Ticketmaster", "Flagged by AM", "Sheryl Ding", "fabletics-thumb.png", "hover"],
+    ["Fabletics on Ticketmaster", "Flagged by AM", "Mia Lin", "fabletics-thumb.png", "hover"],
     ["Disney+ on Ticketmaster", "Idea", "Sam Taylor", disneyThumb, "selected"],
-    ["Capital One Shopping on eBay", "Failed check", "Nina Patel", "ebay-thumb.png", "checked"],
+    ["Capital One Shopping on eBay", "Failed check", "Priya Shah", "ebay-thumb.png", "checked"],
 ] as const
 
 function SpecimenIcon({ name }: { name: string }) {
