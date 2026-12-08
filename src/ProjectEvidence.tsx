@@ -29,8 +29,8 @@ const BRANDED_OFFERS = [
 ]
 
 export function BrandedComparison() {
-    return <div className="brand-comparison">
-        {BRANDED_OFFERS.map(brand => <div className="brand-proof" key={brand.id}>
+    return <div className="brand-comparison" data-study-stagger>
+        {BRANDED_OFFERS.map(brand => <div className="brand-proof" key={brand.id} data-study-reveal="card">
             <div className="brand-proof-crop" style={{
                 aspectRatio: `754 / ${brand.bottom - brand.top}`,
                 "--offer-top": `-${brand.top / 1704 * 100}%`,
@@ -74,8 +74,8 @@ function MacysOffer() {
         { image: "cufflinks", name: "Silver-tone cufflinks", brand: "Calvin Klein", price: "$14.99" },
         { image: "socks", name: "Dress socks, 3-pack", brand: "Polo Ralph Lauren", price: "$12.99" },
     ]
-    return <div className="macys-offer-pair" role="img" aria-label="Suggested products: a tie, cufflinks, and socks. The $14.99 cufflinks have been added. An elbow arrow connects them to the unlocked Tommy Hilfiger blue shirt, now $39.99 instead of $79.99.">
-        <div className="macys-offer-group">
+    return <div className="macys-offer-pair" role="img" data-study-stagger aria-label="Suggested products: a tie, cufflinks, and socks. The $14.99 cufflinks have been added. An elbow arrow connects them to the unlocked Tommy Hilfiger blue shirt, now $39.99 instead of $79.99.">
+        <div className="macys-offer-group" data-study-reveal="card">
             <h3>Suggested for you</h3>
             <p className="macys-offer-instruction">Add any of these items to <strong>unlock your exclusive discount</strong></p>
             <div className="macys-offer-suggestions">
@@ -92,12 +92,12 @@ function MacysOffer() {
                 </div>)}
             </div>
         </div>
-        <div className="macys-offer-connector" aria-hidden="true">
-            <svg viewBox="0 0 1000 210" fill="none" focusable="false">
-                <path d="M530 0 V20 Q530 32 518 32 H-50 Q-62 32 -62 44 V179 Q-62 191 -50 191 H12 M3 182 L12 191 L3 200"/>
+        <div className="macys-offer-connector" data-study-reveal="accent" aria-hidden="true">
+            <svg viewBox="0 0 1000 150" fill="none" focusable="false">
+                <path pathLength={1} d="M530 0 V12 Q530 24 518 24 H-50 Q-62 24 -62 36 V119 Q-62 131 -50 131 H12 M3 122 L12 131 L3 140"/>
             </svg>
         </div>
-        <div className="macys-offer-group">
+        <div className="macys-offer-group" data-study-reveal="card">
             <h3>Your exclusive discount</h3>
             <div className="macys-offer-product macys-offer-product--reward">
                 <div className="macys-offer-image">

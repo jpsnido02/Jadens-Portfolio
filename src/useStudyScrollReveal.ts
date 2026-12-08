@@ -1,5 +1,7 @@
 import { useEffect, type RefObject } from "react"
 
+const revealSelector = "[data-study-reveal]"
+
 export function useStudyScrollReveal(columnRef: RefObject<HTMLDivElement | null>, slug: string) {
     useEffect(() => {
         const column = columnRef.current
@@ -7,8 +9,9 @@ export function useStudyScrollReveal(columnRef: RefObject<HTMLDivElement | null>
 
         const root = column.closest(".reader-scroll")
         const viewportBottom = root?.getBoundingClientRect().bottom ?? window.innerHeight
-        const pending = Array.from(column.querySelectorAll<HTMLElement>("[data-study-reveal]"))
-            .filter(element => element.getBoundingClientRect().top >= viewportBottom)
+        // A composed figure can reveal its individual panels without fading the outer frame too.
+        const pending = Array.from(column.querySelectorAll<HTMLElement>(revealSelector))
+            .filter(element => !element.querySelector(revealSelector) && element.getBoundingClientRect().top >= viewportBottom)
 
         const observer = new IntersectionObserver(entries => {
             for (const entry of entries) {

@@ -60,14 +60,25 @@ export default function CaseStudyPage({ slug, embedded = false, appearance, play
             {abstract?.kind === "abstract" && <p className="study-abstract" data-study-reveal="paragraph">{abstract.text}</p>}
             {isDesignAgents ? <AgentCaseStudy playing={active}/> : <div className="study-story">{study.blocks.map((block,index) => {
                 if (block.kind === "abstract") return null
-                if (block.kind === "section") return <div key={index}><section id={`${slug}-section-${index}`} className={`study-section${block.visual ? " study-section--visual" : ""}`}><div className="study-section-heading"><h2 data-study-reveal="text">{block.thesis ?? block.label}</h2>{block.visual && block.body && <p data-study-reveal="paragraph">{block.body}</p>}</div>{block.visual ? <figure className="study-inline-evidence" data-study-reveal="media"><ProjectEvidence name={block.visual}/></figure> : block.body && <p data-study-reveal="paragraph">{block.body}</p>}</section>{isPantry && index === 1 && preview}</div>
+                if (block.kind === "section") return <div key={index}>
+                    <section id={`${slug}-section-${index}`} className={`study-section${block.visual ? " study-section--visual" : ""}`} data-study-stagger>
+                        <div className="study-section-heading" data-study-stagger>
+                            <h2 data-study-reveal="text">{block.thesis ?? block.label}</h2>
+                            {block.visual && block.body && <p data-study-reveal="paragraph">{block.body}</p>}
+                        </div>
+                        {block.visual
+                            ? <figure className="study-inline-evidence" data-study-reveal="media"><ProjectEvidence name={block.visual}/></figure>
+                            : block.body && <p data-study-reveal="paragraph">{block.body}</p>}
+                    </section>
+                    {isPantry && index === 1 && preview}
+                </div>
                 if (block.kind === "evidence") return <figure className="study-evidence" key={index} aria-label={block.caption} data-study-reveal="media"><ProjectEvidence name={block.name} playing={active}/></figure>
                 if (block.kind === "takeaway") return null
                 if (block.kind === "confidential") return <p key={index} className="study-disclosure" data-study-reveal="paragraph">{block.text}</p>
                 if (block.kind === "figure" && block.src) return <figure className="study-evidence" key={index} aria-label={block.caption} data-study-reveal="media"><button className="study-image-button" type="button" onClick={() => setExpanded(block.src!)} aria-label={`Expand ${block.alt ?? "project image"}`}><img src={block.src} alt={block.alt ?? ""} loading="lazy"/></button></figure>
                 return null
             })}</div>}
-            {reflection?.kind === "takeaway" && <section id={`${slug}-reflection`} className="study-reflection"><h2 data-study-reveal="text">{reflection.title.replace(/^Takeaway:\s*/i, "")}</h2><p data-study-reveal="paragraph">{reflection.body}</p></section>}
+            {reflection?.kind === "takeaway" && <section id={`${slug}-reflection`} className="study-reflection" data-study-stagger><h2 data-study-reveal="text">{reflection.title.replace(/^Takeaway:\s*/i, "")}</h2><p data-study-reveal="paragraph">{reflection.body}</p></section>}
             {next && <a className="study-next" data-study-reveal="text" href={embedded ? `../${nextSlug}/` : `../${nextSlug}/`}><div><span>Next project</span><strong>{projectLabels[nextSlug] ?? next.title}</strong><p>{next.preview}</p></div><SiteIcon name="next" size={20}/></a>}
         </div>
         <dialog ref={dialog} className="study-lightbox" onClose={() => setExpanded(null)} aria-label="Expanded project preview"><div className="study-lightbox-toolbar">{expanded === "project" && <button type="button" className="study-lightbox-pause" onClick={() => setEnlargedMotion(value => !value)}><SiteIcon name={enlargedMotion ? "pause" : "play"} size={12}/>{enlargedMotion ? "Pause preview" : "Play preview"}</button>}<button className="study-lightbox-close" type="button" onClick={() => dialog.current?.close()} autoFocus><SiteIcon name="close" size={18}/> Close preview</button></div>{expanded === "project" ? <div className="study-lightbox-stage"><ProjectCover project={project} index={visibleProjects.indexOf(project)} live={active && enlargedMotion} interactive={slug === "kalshi-dynamic-ads"}/></div> : expanded && <img src={expanded} alt="Expanded project evidence"/>}</dialog>
