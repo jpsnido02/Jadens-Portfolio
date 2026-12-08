@@ -52,9 +52,8 @@ export const intro = {
 
 export const projects: ProjectData[] = [
     {
-        title: "eBay Direct Product Ads",
-        image: { src: "/projects/ebay-dpa/lip-liner.jpg", alt: "Smooche products in an eBay post-purchase offer" },
-        thumb: { src: "/projects/agent-logos/ebay.svg", alt: "eBay" },
+        title: "Product Ads",
+        image: { src: "/projects/ebay-dpa/lip-liner.jpg", alt: "Smooche products in a post-purchase offer" },
         mediaType: "component",
         component: "ebay-dpa",
         category: "Product discovery",
