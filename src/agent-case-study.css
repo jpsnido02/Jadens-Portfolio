@@ -11,7 +11,7 @@
 .agent-overview-icon img { display:block; }
 .agent-case-story :is(.agent-overview,.agent-system-tile,.agent-rules,.agent-output-chart) h3,
 .agent-case-story .agent-subhead {
-    font-family:"Inter Display","Portfolio Inter",Arial,sans-serif;
+    font-family:"Manrope",Arial,sans-serif;
     font-size:1.25rem; font-weight:550; font-variation-settings:"opsz" 32;
     line-height:1.25; letter-spacing:-.02em; text-wrap:balance;
 }
@@ -91,7 +91,7 @@
 .agent-generic-issues a { display:grid; grid-template-columns:22px minmax(0,1fr); align-items:start; gap:10px; min-height:44px; padding:9px 8px; border-radius:8px; color:inherit; text-decoration:none; }
 .agent-generic-issues a:is(:hover,:focus-visible) { background:var(--agent-note-hover); }
 .agent-generic-issues a:focus-visible { outline:2px solid var(--status-ink); outline-offset:2px; }
-.agent-issue-badge { display:grid; place-items:center; inline-size:22px; block-size:22px; border-radius:50%; background:var(--status-ink); color:white; font:650 11px/1 "Portfolio Inter",sans-serif; font-variant-numeric:tabular-nums; }
+.agent-issue-badge { display:grid; place-items:center; inline-size:22px; block-size:22px; border-radius:50%; background:var(--status-ink); color:white; font:650 11px/1 "Manrope",sans-serif; font-variant-numeric:tabular-nums; }
 .agent-issue-copy { display:grid; gap:3px; padding-top:1px; }
 .agent-issue-copy strong { font-weight:650; }
 .agent-issue-copy>span { color:var(--agent-copy); }
@@ -197,7 +197,7 @@
 .agent-walkthrough-cover .agent-walkthrough { width:min(100%,144cqh); }
 .agent-monitor-artboard { --agent-artboard-padding:24px; position:absolute; inset:0 auto auto 0; width:1476px; height:1083px; padding:var(--agent-artboard-padding); transform-origin:top left; background:#eef5fb; }
 .agent-monitor-frame--walkthrough .agent-monitor-artboard { --agent-artboard-height:1025px; height:var(--agent-artboard-height); }
-.agent-monitor { --agent-browser-bar-height:52px; position:relative; height:100%; overflow:hidden; border-radius:16px; background:var(--agent-white); color:var(--agent-ink); text-align:left; box-shadow:0 1px 2px #0001,0 24px 60px #0001; font:14px/1.43 -apple-system,BlinkMacSystemFont,"Portfolio Inter",sans-serif; }
+.agent-monitor { --agent-browser-bar-height:52px; position:relative; height:100%; overflow:hidden; border-radius:16px; background:var(--agent-white); color:var(--agent-ink); text-align:left; box-shadow:0 1px 2px #0001,0 24px 60px #0001; font:14px/1.43 -apple-system,BlinkMacSystemFont,"Manrope",sans-serif; }
 .agent-browser-bar { height:var(--agent-browser-bar-height); display:grid; grid-template-columns:1fr 644px 1fr; align-items:center; padding:0 20px; background:#eee; }
 .agent-browser-leading,.agent-browser-trailing,.agent-browser-center,.agent-browser-sidebar,.agent-browser-lights,.agent-browser-address span { display:flex; align-items:center; }
 .agent-browser-leading { gap:22px; }
