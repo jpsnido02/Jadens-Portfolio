@@ -100,7 +100,6 @@ export interface CaseStudy {
  */
 const img = (n: number) => `../../projects/project-0${n}.jpg`
 
-
 export const caseStudies: CaseStudy[] = [
     {
         "slug": "uber-ads",
@@ -116,36 +115,8 @@ export const caseStudies: CaseStudy[] = [
         "preview": "Relevant offers during the wait between ordering and delivery.",
         "blocks": [
             {
-                "kind": "section",
-                "label": "Goal",
-                "thesis": "Make the existing offer meaningfully relevant to the moment.",
-                "body": "After checkout, customers repeatedly check their phones to track their order’s arrival. Rokt’s existing offers had stalled, showing only marginal performance gains as advertiser eligibility expanded. Our task was to create an Uber Eats-specific advertisement that matched the customer’s purchase experience."
-            },
-            {
-                "kind": "section",
-                "label": "Approach",
-                "thesis": "Connect the offer to the order.",
-                "body": "Use the vendor, order items, total, and time of day to shape the message. A breakfast order creates a natural moment for a New York Times offer to catch the morning news. A pizza dinner order surfaces a Disney+ trial to watch while you eat."
-            },
-            {
-                "kind": "evidence",
-                "name": "uber-context",
-                "caption": "Slide between breakfast and dinner to see how the meal and time of day shape the offer."
-            },
-            {
-                "kind": "section",
-                "label": "Design decision",
-                "thesis": "One placement, different kinds of relevance.",
-                "body": "A consistent container holds different partner assets, messages, and actions. The primary action names what happens next, and the secondary action lets the customer continue without accepting."
-            },
-            {
-                "kind": "evidence",
-                "name": "uber-formats"
-            },
-            {
-                "kind": "takeaway",
-                "title": "Reflection",
-                "body": "The contextual message matters as much as the placement. Showing why an offer belongs in this moment makes the interaction easier to understand than adding more visual emphasis."
+                "kind": "confidential",
+                "text": "Further details are restricted under an NDA."
             }
         ],
         "team": "Product designers, AI engineers, and a PM",
@@ -198,34 +169,9 @@ export const caseStudies: CaseStudy[] = [
         "paletteIndex": 0,
         "numbered": false,
         "next": "",
-        "preview": "An agent builds client mockups from a GTM request, with designer review before approval.",
-        "blocks": [
-            {
-                "kind": "section",
-                "label": "Problem",
-                "thesis": "Design requests were slowing down deals.",
-                "body": "When Rokt pitches to a new client, the team needs a variety of advertising mockups for approval. As the network expanded, design output slowed and delayed deals. Could AI enable go-to-market (GTM) teams to create and manage these mockups when a new client enters the pipeline?"
-            },
-            {
-                "kind": "section",
-                "label": "Approach",
-                "thesis": "Let the agent build. Let the designer review.",
-                "body": "The agent uses context from Figma templates and live client pages to build designs requested by GTM. Tickets move through Queue, Building, For review, and Complete. A designer then inspects the output, requests changes, or approves it for the pitch.",
-                "visual": "agent-review"
-            },
-            {
-                "kind": "section",
-                "label": "Result",
-                "thesis": "From month-long waits to designs ready by lunch.",
-                "body": "My agent pipeline enabled GTM to own the design approval process with clients, reducing deal timelines from multiple weeks to as little as a single email confirming the mockups look good."
-            },
-            {
-                "kind": "takeaway",
-                "title": "Reflection",
-                "body": "Autonomy makes the review boundary more important. The system should make the proposed output easy to inspect and leave the final approval unmistakably human."
-            }
-        ],
-        "team": "Product leadership as advisors",
+        "preview": "A Claude skill helps go-to-market teams create client mockups, and a review hub gives designers a way to check the work.",
+        "blocks": [],
+        "team": "Independently owned",
         "skills": "Claude Code, AI workflow design, 0–1 development"
     },
     {
@@ -234,7 +180,9 @@ export const caseStudies: CaseStudy[] = [
         "client": "Rokt",
         "year": "2026",
         "role": "Lead Product Designer",
-        "duration": "",
+        "team": "Product Designer, PM, Engineer, and GTM",
+        "skills": "Figma, Data Analysis",
+        "duration": "3 months",
         "shape": "System",
         "paletteIndex": 0,
         "numbered": false,
@@ -318,7 +266,9 @@ export const caseStudies: CaseStudy[] = [
         "client": "Kalshi",
         "year": "2026",
         "role": "Lead Product Designer",
-        "duration": "",
+        "team": "Product Designer, Product Managers, GTM Leadership",
+        "skills": "Claude Code, Real-time Data Attribution",
+        "duration": "2 Months",
         "shape": "Gallery",
         "paletteIndex": 0,
         "numbered": false,

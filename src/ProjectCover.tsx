@@ -1,7 +1,8 @@
-import { memo, useEffect, useRef, useState, type ReactNode } from "react"
+import { memo, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import UberAdsLoop from "./UberAdsLoop"
 import MacysBagLoop from "./MacysBagLoop"
-import { AgentDashboard, ShoppableDashboard } from "./PortfolioWorkbench"
+import { ShoppableDashboard } from "./PortfolioWorkbench"
+import { AgentRevision } from "./AgentMockMonitor"
 import BrandedLayoutsLoop from "./BrandedLayoutsLoop"
 import { UberPreview, BrandedPreview } from "./GalleryPreviews"
 import KalshiPreview from "./KalshiPreview"
@@ -52,7 +53,10 @@ function ProjectCover({ project, index, live = true, focused = false, replayKey 
     if (project.link?.includes("expedia-1p-3p")) return <div ref={ref} className="project-cover project-cover--expedia" aria-hidden="true" inert><ExpediaComposition /></div>
     if (kind === "kalshi-live") return <div ref={ref} className={`project-cover ${!playing ? "is-paused" : ""}`} aria-hidden={interactive ? undefined : true} inert={!interactive}><KalshiPreview playing={playing} interactive={interactive} /></div>
     if (kind === "pantry-notes" || kind === "thought-atlas" || kind === "build-view") return <div ref={ref} className={`project-cover personal-cover ${!playing ? "is-paused" : ""}`} aria-hidden="true" inert><ConceptStudy kind={kind} playing={playing}/></div>
-    if (kind === "partner-agent" || kind === "shoppable-config") return <div ref={ref} className={`project-cover ${!playing ? "is-paused" : ""}`} aria-hidden="true" inert>{kind === "partner-agent" ? <AgentDashboard playing={playing} /> : <ShoppableDashboard playing={playing} /> }</div>
+    if (kind === "partner-agent") return <div ref={ref} className={`project-cover focus-partner-agent agent-walkthrough-cover ${!playing ? "is-paused" : ""}`} aria-hidden="true" inert>
+        <AgentRevision playing={playing} cover/>
+    </div>
+    if (kind === "shoppable-config") return <div ref={ref} className={`project-cover ${!playing ? "is-paused" : ""}`} aria-hidden="true" inert><ShoppableDashboard playing={playing}/></div>
     if (focused && kind) return <div ref={ref} className={`project-cover focused-cover focus-${kind} ${!playing ? "is-paused" : ""}`} aria-hidden="true" inert>
         {kind === "uber-loop" && <UberPreview playing={playing} />}
         {kind === "macys-bag" && <MacysBagLoop key={replayKey} gallery paused={!playing} />}
@@ -62,8 +66,40 @@ function ProjectCover({ project, index, live = true, focused = false, replayKey 
         {kind === "uber-loop" && <Stage kind="uber"><UberAdsLoop fit="contain" paused={!playing} /></Stage>}
         {kind === "macys-bag" && <Stage kind="macys"><MacysBagLoop paused={!playing} /></Stage>}
         {kind === "branded-shuffle" && <Stage kind="branded"><BrandedLayoutsLoop paused={!playing} ink="#171717" muted="#666666" accent="#171717" /></Stage>}
-        {!kind && <div className="photo-composition"><picture>{project.imageMobile && <source media="(max-width:620px)" srcSet={project.imageMobile}/>}<img className="cover-photo" src={project.image.src} alt="" loading="lazy" /></picture></div>}
+        {!kind && <div className="photo-composition"><picture>{!focused && project.imageMobile && <source media="(max-width:620px)" srcSet={project.imageMobile}/>}<img className="cover-photo" src={project.image.src} alt="" loading="lazy" /></picture></div>}
     </div>
 }
+
+const GALLERY_WIDTH = 700
+const GALLERY_HEIGHT = 500
+
+type GalleryCoverProps = Pick<Parameters<typeof ProjectCover>[0], "project" | "index" | "live" | "replayKey">
+
+/** Keep the gallery's composition independent of viewport and column breakpoints. */
+export const GalleryCover = memo(function GalleryCover(props: GalleryCoverProps) {
+    const viewport = useRef<HTMLDivElement>(null)
+    const canvas = useRef<HTMLDivElement>(null)
+
+    useLayoutEffect(() => {
+        const frame = viewport.current!
+        const scene = canvas.current!
+        const fit = (width: number, height: number) => {
+            if (width && height) {
+                const scale = Math.min(width / GALLERY_WIDTH, height / GALLERY_HEIGHT)
+                scene.style.transform = `translate(-50%, -50%) scale(${scale})`
+            }
+        }
+        fit(frame.clientWidth, frame.clientHeight)
+        const observer = new ResizeObserver(([entry]) => fit(entry.contentRect.width, entry.contentRect.height))
+        observer.observe(frame)
+        return () => observer.disconnect()
+    }, [])
+
+    return <div ref={viewport} className="gallery-cover-viewport">
+        <div ref={canvas} className="gallery-cover-canvas" style={{ width: GALLERY_WIDTH, height: GALLERY_HEIGHT }}>
+            <ProjectCover {...props} focused />
+        </div>
+    </div>
+})
 
 export default memo(ProjectCover)

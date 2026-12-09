@@ -52,9 +52,8 @@ export const intro = {
 
 export const projects: ProjectData[] = [
     {
-        title: "eBay Direct Product Ads",
-        image: { src: "/projects/ebay-dpa/lip-liner.jpg", alt: "Smooche products in an eBay post-purchase offer" },
-        thumb: { src: "/projects/agent-logos/ebay.svg", alt: "eBay" },
+        title: "Product Ads",
+        image: { src: "/projects/ebay-dpa/lip-liner.jpg", alt: "Smooche products in a post-purchase offer" },
         mediaType: "component",
         component: "ebay-dpa",
         category: "Product discovery",
@@ -68,8 +67,8 @@ export const projects: ProjectData[] = [
         title: "Uber Eats Contextual Advertising",
         image: { src: "/projects/project-02.jpg", alt: "Uber Eats" },
         thumb: {
-            src: "/projects/icon-ubereats.svg",
-            alt: "Uber Eats",
+            src: "/projects/uber/uber-app-icon.png",
+            alt: "Uber",
         },
         // The hero pane runs the live placement loop instead of artwork.
         mediaType: "component",
@@ -202,7 +201,7 @@ export const projects: ProjectData[] = [
         year: "2026",
         description:
             "Upsells that close the trip: a hotel to go with the flight, or a ride out of the airport, inside the booking flow.",
-        tags: [],
+        tags: ["Concept"],
         link: "work/expedia-1p-3p/",
     },
     { title: "Kalshi Dynamic Advertising", image: { src: "/projects/project-04.jpg", alt: "Kalshi dynamic advertising" }, thumb: { src: "/projects/icon-rokt-logo.svg", alt: "Kalshi" }, mediaType: "component", component: "kalshi-live", category: "Dynamic creative", year: "2026", description: "An advertisement that updates as the prediction market moves.", tags: [], link: "work/kalshi-dynamic-ads/" },

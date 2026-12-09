@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { config, type IconDefinition } from "@fortawesome/fontawesome-svg-core"
-import { faArrowLeft, faArrowRight, faArrowUpRightFromSquare, faEnvelope, faGlobe, faFileLines, faXmark, faPause, faPlay, faSun, faMoon, faTableCellsLarge, faListCheck, faLayerGroup, faClockRotateLeft, faMagnifyingGlass, faExpand, faCheck, faTableColumns } from "@fortawesome/free-solid-svg-icons"
-import { faLinkedinIn, faTwitter, faXTwitter, faInstagram, faGithub, faDribbble, faBehance } from "@fortawesome/free-brands-svg-icons"
+import { faArrowLeft, faArrowRight, faArrowUpRightFromSquare, faEnvelope, faGlobe, faFileLines, faXmark, faPause, faPlay, faSun, faMoon, faTableCellsLarge, faListCheck, faLayerGroup, faClockRotateLeft, faMagnifyingGlass, faExpand, faCheck, faTableColumns, faLock } from "@fortawesome/free-solid-svg-icons"
+import { faLinkedin, faLinkedinIn, faTwitter, faXTwitter, faInstagram, faSquareInstagram, faGithub, faDribbble, faBehance } from "@fortawesome/free-brands-svg-icons"
 import "@fortawesome/fontawesome-svg-core/styles.css"
 
 config.autoAddCss = false
@@ -47,16 +47,21 @@ const LINK_ICONS: Record<IntroIconName, IconDefinition> = {
     x: faXTwitter, instagram: faInstagram, github: faGithub, dribbble: faDribbble,
     behance: faBehance, resume: faFileLines,
 }
+const FILLED_LINK_ICONS: Partial<Record<IntroIconName, IconDefinition>> = {
+    linkedin: faLinkedin,
+    instagram: faSquareInstagram,
+}
 const UI_ICONS = { external: faArrowUpRightFromSquare, back: faArrowLeft, next: faArrowRight,
     close: faXmark, pause: faPause, play: faPlay, sun: faSun, moon: faMoon,
     overview: faTableCellsLarge, tasks: faListCheck, library: faLayerGroup,
-    activity: faClockRotateLeft, search: faMagnifyingGlass, expand: faExpand, check: faCheck, board: faTableColumns }
+    activity: faClockRotateLeft, search: faMagnifyingGlass, expand: faExpand, check: faCheck, board: faTableColumns, lock: faLock }
 
 export function SiteIcon({ name, size = 14 }: { name: keyof typeof UI_ICONS; size?: number }) {
     return <FontAwesomeIcon icon={UI_ICONS[name]} className="site-icon" aria-hidden="true" focusable="false" style={{ width: size, height: size }} />
 }
-export function IntroIcon({ name, size }: { name: IntroIconName; size: number }) {
-    return <FontAwesomeIcon icon={LINK_ICONS[name]} className="site-icon" aria-hidden="true" focusable="false" style={{ width: size, height: size }} />
+export function IntroIcon({ name, size, filled = false }: { name: IntroIconName; size: number; filled?: boolean }) {
+    const icon = (filled ? FILLED_LINK_ICONS[name] : undefined) ?? LINK_ICONS[name]
+    return <FontAwesomeIcon icon={icon} className="site-icon" aria-hidden="true" focusable="false" style={{ width: size, height: size }} />
 }
 
 /**

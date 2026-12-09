@@ -29,7 +29,6 @@ export default function EbayProductAds() {
         <div className="ebay-dpa-scene" style={{ transform: `translate(-50%, -50%) scale(${layout.scale})`, visibility: layout.scale ? "visible" : "hidden" }}>
             <section className="ebay-dpa-panel">
                 <header className="ebay-dpa-header">
-                    <img src="/projects/agent-logos/ebay.svg" alt="eBay" className="ebay-dpa-logo" />
                     <span>Order number: 123456789</span>
                     <span className="ebay-dpa-close"><FontAwesomeIcon icon={faXmark} /></span>
                 </header>

@@ -1,0 +1,157 @@
+.about-card {
+    position:fixed;
+    inset:0;
+    width:min(940px, calc(100% - 48px));
+    max-width:none;
+    max-height:calc(100dvh - 48px);
+    margin:auto;
+    padding:0;
+    border:0;
+    border-radius:24px;
+    color:var(--gallery-ink);
+    background:var(--gallery-bg);
+    overflow:auto;
+    overscroll-behavior:contain;
+    scrollbar-color:var(--gallery-line) transparent;
+    animation:about-in 200ms cubic-bezier(.23,1,.32,1) both;
+}
+.about-card::backdrop { background:#16131c72; }
+@keyframes about-in { from { opacity:0; transform:translateY(10px); } }
+
+.about-chrome { position:sticky; top:0; height:0; z-index:1; }
+.about-close {
+    position:absolute;
+    top:12px;
+    right:12px;
+    width:44px;
+    height:44px;
+    border:0;
+    border-radius:50%;
+    color:inherit;
+    background:var(--gallery-bg);
+    cursor:pointer;
+}
+.portfolio .about-close:focus-visible { outline-offset:-2px; outline-width:2px; }
+.about-close:hover { background:color-mix(in srgb, var(--gallery-ink) 8%, var(--gallery-bg)); }
+
+.about-content { padding:clamp(28px,5vw,52px); }
+.about-heading { margin:0 0 30px; padding-inline:22px; text-align:center; }
+.portfolio .about-heading h2 {
+    margin:0;
+    font-size:clamp(36px,6.2vw,65px);
+    line-height:1.05;
+    font-weight:600;
+    letter-spacing:-.04em;
+    text-wrap:balance;
+}
+.about-heading p { margin:12px 0 0; color:var(--gallery-muted); font-size:16px; }
+.about-grid {
+    display:grid;
+    grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);
+    grid-template-areas:
+        "profile tools"
+        "profile music"
+        "contact contact";
+    gap:14px;
+}
+.about-tile {
+    min-width:0;
+    padding:20px;
+    border-radius:16px;
+    background:color-mix(in srgb, var(--gallery-ink) 4%, var(--gallery-bg));
+}
+.about-tile h3 { margin:0; font-size:17px; font-weight:600; letter-spacing:-.02em; }
+.about-tile p { margin:12px 0 0; color:var(--gallery-muted); font-size:14px; line-height:1.55; }
+.about-profile {
+    grid-area:profile;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    gap:24px;
+    padding:clamp(24px,3.5vw,36px);
+    background:color-mix(in srgb, var(--accent-tangerine) 7%, var(--gallery-bg));
+}
+.about-profile img { display:block; flex:none; width:144px; height:144px; border-radius:12px; object-fit:cover; }
+.about-profile p {
+    max-width:26ch;
+    margin:0;
+    color:inherit;
+    font-size:clamp(20px,2.6vw,27px);
+    font-weight:500;
+    line-height:1.32;
+    letter-spacing:-.025em;
+}
+.about-tools { grid-area:tools; }
+.about-tools-rows { display:grid; gap:8px; margin-top:12px; }
+.about-tool-row { overflow:hidden; mask-image:linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.about-tool-strip { display:flex; width:200%; animation:about-tools-slide 12s linear infinite; }
+.about-tool-row:nth-child(2) .about-tool-strip { animation-direction:reverse; }
+/* The second list repeats the first for a seamless reset. */
+@keyframes about-tools-slide { to { transform:translateX(-50%); } }
+.about-tool-strip ul {
+    flex:0 0 50%;
+    min-width:0;
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0,1fr));
+    gap:8px;
+    margin:0;
+    padding:0 8px 0 0;
+    list-style:none;
+}
+.about-tool-strip li {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    min-height:68px;
+    padding:6px 3px;
+    gap:5px;
+    border-radius:10px;
+    background:color-mix(in srgb, var(--gallery-ink) 5%, transparent);
+    font-size:11px;
+    font-weight:500;
+    line-height:1.2;
+}
+.about-tool-mark { display:block; width:32px; height:32px; flex:none; border-radius:7px; object-fit:contain; }
+@media (prefers-reduced-motion:reduce) {
+    .about-tool-strip ul[aria-hidden="true"] { display:none; }
+    .about-tool-row { mask-image:none; }
+    .about-tool-strip { width:100%; animation:none; }
+    .about-tool-strip ul { flex-basis:100%; padding-right:0; }
+}
+.about-music { grid-area:music; container-type:inline-size; }
+.about-music-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+.about-music-heading a { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:500; }
+.about-player { display:block; width:100%; height:152px; border:0; border-radius:12px; }
+.about-track-name { display:none; }
+.about-track-name span { color:var(--gallery-muted); }
+@container (width < 280px) {
+    .about-player { display:none; }
+    .about-tile .about-track-name { display:block; color:inherit; }
+}
+.about-contact { grid-area:contact; display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:center; gap:24px; padding-block:12px; }
+.about-contact ul { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin:0; padding:0; list-style:none; }
+.about-contact a { display:flex; align-items:center; gap:9px; min-height:44px; padding-inline:12px; font-size:13px; border-left:1px solid var(--gallery-line); }
+.about-contact a:hover,.about-music-heading a:hover { text-decoration:underline; text-underline-offset:3px; }
+.about-contact .site-icon { flex:none; }
+
+@media (max-width:760px) {
+    .about-card { width:min(560px, calc(100% - 20px)); max-height:calc(100dvh - 20px); border-radius:20px; }
+    .about-content { padding:42px 16px 16px; }
+    .about-heading { margin-bottom:22px; }
+    .about-heading p { font-size:14px; }
+    .about-grid { grid-template-columns:minmax(0, 1fr); grid-template-areas:"profile" "tools" "music" "contact"; gap:10px; }
+    .about-tile { padding:16px; }
+    .about-profile { flex-direction:row; align-items:center; justify-content:flex-start; gap:14px; }
+    .about-profile p { font-size:clamp(16px,4vw,20px); }
+    .about-profile img { width:64px; height:64px; }
+    .about-contact { display:block; }
+    .about-contact ul { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0 16px; margin-top:8px; }
+    .about-contact a { padding-inline:0; border-left:0; border-top:1px solid var(--gallery-line); }
+}
+
+@media (max-width:380px) {
+    .about-content { padding-inline:12px; }
+}
