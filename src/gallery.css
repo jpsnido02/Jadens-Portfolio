@@ -633,7 +633,7 @@ html[data-page="home"] #root { overflow:hidden; }
 .gallery-cover-canvas { position:absolute; top:50%; left:50%; transform:translate(-50%, -50%) scale(0); }
 
 /* Match the Uber tile to its scaled canvas at fractional pixel edges. */
-.project-tile[data-project="uber-ads"] .tile-visual,
+.project-tile[data-project="uber-ads"] .gallery-preview,
 .focus-uber-loop { background:#17191e; }
 .tile-visual:has(.focus-uber-loop) { --caption-tone:#17191e; }
 
