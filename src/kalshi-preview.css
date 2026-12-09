@@ -3,7 +3,7 @@
 
 .kalshi-preview {
     position:absolute; inset:0; overflow:hidden; background:#e5e5e5;
-    font-family:"Portfolio Inter",Arial,sans-serif; color:#f5faf7;
+    font-family:"Manrope",Arial,sans-serif; color:#f5faf7;
 }
 .kalshi-stage { position:absolute; left:50%; top:50%; width:1200px; height:610px; display:grid; align-items:center; }
 .kalshi-games { padding:20px; }
@@ -84,7 +84,7 @@ button.kalshi-game:active, .kalshi-game[data-clicking="true"] { scale:.97; }
 .kalshi-claim {
     position:relative;
     display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 22px;
-    border:0; border-radius:100px; background:#00d49b; color:#062118; font:700 16px "Portfolio Inter",Arial,sans-serif;
+    border:0; border-radius:100px; background:#00d49b; color:#062118; font:700 16px "Manrope",Arial,sans-serif;
     margin-top:9px;
 }
 button.kalshi-claim:not(:disabled) { cursor:pointer; }
