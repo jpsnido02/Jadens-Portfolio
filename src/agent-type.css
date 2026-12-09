@@ -1,0 +1,8 @@
+/* Inter is scoped to the Design Agents product interfaces. */
+@font-face {
+    font-family: "Agent Inter";
+    src: url("/fonts/inter/Inter-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}

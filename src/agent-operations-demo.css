@@ -1,4 +1,5 @@
-.ado-stage{position:absolute;inset:0;overflow:hidden;background:#e3e7ea;color:#24272d;font-family:Manrope,Arial,sans-serif;text-align:left;isolation:isolate}
+@import "./agent-type.css";
+.ado-stage{position:absolute;inset:0;overflow:hidden;background:#e3e7ea;color:#24272d;font-family:"Agent Inter",Arial,sans-serif;text-align:left;isolation:isolate}
 .ado-stage *{box-sizing:border-box}.ado-stage svg{flex:none}.ado-scene{position:absolute;left:0;top:0;transform-origin:0 0;border:1px solid #dce0e5;border-radius:12px;background:#fafafa;overflow:hidden;box-shadow:0 12px 32px #27324110;font-size:13px;line-height:1.4}
 .ado-browser{position:absolute;inset:0 0 auto;height:38px;display:flex;align-items:center;gap:20px;padding:0 15px;background:#fbfcfd;border-bottom:1px solid #e5e7eb;color:#a0a6af}
 .ado-lights{display:flex;gap:6px;margin-right:10px}.ado-lights i{width:8px;height:8px;border-radius:50%;background:#e4a5a0}.ado-lights i:nth-child(2){background:#e4cd96}.ado-lights i:nth-child(3){background:#99bea4}
