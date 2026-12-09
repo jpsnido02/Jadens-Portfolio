@@ -1,3 +1,6 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { faBagShopping } from "@fortawesome/free-solid-svg-icons"
+
 // Use the project title verbatim when it already omits the partner name.
 export const railProjectTitle: Record<string, string> = {
     "uber-ads": "Contextual Advertising",
@@ -7,7 +10,7 @@ export const railProjectTitle: Record<string, string> = {
 }
 
 const images: Record<string, string> = {
-    "uber-ads": "icon-ubereats.svg",
+    "uber-ads": "uber/uber-app-icon.png",
     "agent-design-operations": "icon-rokt-logo.svg",
     "kalshi-dynamic-ads": "icon-kalshi.svg",
     "macys-bag-page": "icon-macys.svg",
@@ -20,6 +23,9 @@ export default function ProjectRailMark({ slug, title }: { slug: string; title: 
     }
     if (slug === "pantry-notes") {
         return <span className="rail-pantry" aria-hidden="true">pantry<br />notes</span>
+    }
+    if (slug === "rokt-catalog") {
+        return <FontAwesomeIcon icon={faBagShopping} className="rail-product-ads" aria-hidden="true" focusable="false" />
     }
     if (slug === "branded-layouts") {
         return <span className="rail-partners" aria-hidden="true">

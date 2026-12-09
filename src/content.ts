@@ -67,8 +67,8 @@ export const projects: ProjectData[] = [
         title: "Uber Eats Contextual Advertising",
         image: { src: "/projects/project-02.jpg", alt: "Uber Eats" },
         thumb: {
-            src: "/projects/icon-ubereats.svg",
-            alt: "Uber Eats",
+            src: "/projects/uber/uber-app-icon.png",
+            alt: "Uber",
         },
         // The hero pane runs the live placement loop instead of artwork.
         mediaType: "component",

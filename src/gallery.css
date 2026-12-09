@@ -565,7 +565,10 @@ html[data-page="home"] #root { overflow:hidden; }
     container-type: inline-size;
 }
 .rail-logo { display: block; width: 65%; height: auto; }
-[data-project="uber-ads"] .rail-mark { background: #06c167; }
+[data-project="uber-ads"] .rail-mark { background: #000; }
+[data-project="rokt-catalog"] .rail-mark { background: #deebfc; color: #1648af; }
+.portfolio[data-theme="dark"] [data-project="rokt-catalog"] .rail-mark { background: #172843; color: #91bfff; }
+.rail-product-ads { display: block; width: 36%; height: 36%; }
 [data-project="agent-design-operations"] .rail-mark { background: #b22473; }
 [data-project="macys-bag-page"] .rail-mark { background: #e21a2c; }
 [data-project="expedia-1p-3p"] .rail-mark { background: #1668e3; }
